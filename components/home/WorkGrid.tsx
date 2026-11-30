@@ -22,7 +22,8 @@ export function WorkGrid({ projects }: { projects: ProjectSummary[] }) {
                     className="aspect-[16/11] h-auto w-full object-cover transition-transform duration-[1.2s] ease-signature group-hover:scale-[1.04]"
                   />
                 )}
-                <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink">
+                {/* Concentric with the card corner: inset = (24 - 1.5 border) - 14 badge radius. */}
+                <span className="absolute left-[8.5px] top-[8.5px] flex h-7 items-center rounded-full bg-paper/90 px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink">
                   {project.nda ? "NDA" : "Live"}
                 </span>
               </div>

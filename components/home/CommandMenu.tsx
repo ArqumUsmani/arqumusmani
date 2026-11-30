@@ -132,7 +132,7 @@ export function CommandMenu() {
                       onMouseEnter={() => setCursor(i)}
                       onClick={() => runAt(i)}
                       className={cn(
-                        "flex w-full items-center justify-between rounded-[var(--radius-md)] px-3 py-2.5 text-left text-body-s transition-colors active:!scale-100",
+                        "flex w-full items-center justify-between rounded-[calc(var(--radius-xl)_-_0.5rem_-_1.5px)] px-3 py-2.5 text-left text-body-s transition-colors active:!scale-100",
                         i === cursor ? "bg-signal text-paper" : "text-graphite",
                       )}
                     >

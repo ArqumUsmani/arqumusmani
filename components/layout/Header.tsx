@@ -46,7 +46,10 @@ export function Header() {
         layout={!reduceMotion}
         transition={{ type: "spring", stiffness: 260, damping: 32 }}
         className={cn(
-          "pointer-events-auto flex h-14 items-center justify-between gap-6 rounded-full border-[1.5px] pl-5 pr-2 md:h-16 md:pl-6",
+          // Nested pills stay concentric: the right-hand control gets the same
+          // 6px gap on top, bottom and end, and the left padding equals the
+          // logo's vertical gap ((44|48 + 12 - 32) / 2), so both ends nest.
+          "pointer-events-auto flex items-center justify-between gap-6 rounded-full border-[1.5px] p-1.5 pl-3 md:pl-3.5",
           "transition-[background-color,border-color,box-shadow] duration-500",
           condensed
             ? "w-auto border-mist bg-paper/75 shadow-[0_10px_40px_-16px_rgb(17_17_17/0.25)] backdrop-blur-xl reduce-transparency:bg-paper reduce-transparency:backdrop-blur-none"
@@ -88,7 +91,7 @@ export function Header() {
           onClick={() => setMenuOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
-          className="grid h-10 place-items-center rounded-full bg-ink px-4 font-mono text-mono-label uppercase text-paper md:hidden"
+          className="grid h-11 place-items-center rounded-full bg-ink px-4 font-mono text-mono-label uppercase text-paper md:hidden"
         >
           Menu
         </button>

@@ -50,7 +50,8 @@ export default async function WorkPage() {
                         className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-[1.2s] ease-signature group-hover:scale-[1.04]"
                       />
                     )}
-                    <span className="absolute left-4 top-4 rounded-full bg-paper/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
+                    {/* Concentric with the card corner: inset = (24 - 1.5 border) - 14 badge radius. */}
+                    <span className="absolute left-[8.5px] top-[8.5px] flex h-7 items-center rounded-full bg-paper/80 px-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
                       {project.domain}
                     </span>
                   </div>
