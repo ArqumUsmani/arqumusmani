@@ -2,6 +2,7 @@ import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/primitives/Reveal";
 import { Button } from "@/components/primitives/Button";
 import { CopyEmail } from "@/components/home/CopyEmail";
+import { PeacockEye } from "@/components/three/PeacockEye";
 import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 
 export function Contact() {
@@ -16,7 +17,8 @@ export function Contact() {
         </Reveal>
         <Reveal index={1}>
           <h2 className="mx-auto mt-6 max-w-[16ch] font-display text-display-xl text-ink">
-            Let&rsquo;s build something worth <span className="text-signal">shipping.</span>
+            Let&rsquo;s build something worth <PeacockEye className="mx-[0.02em] h-[0.95em] align-[-0.16em]" />{" "}
+            <span className="text-signal">shipping.</span>
           </h2>
         </Reveal>
         <Reveal index={2}>

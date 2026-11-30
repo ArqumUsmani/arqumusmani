@@ -5,12 +5,13 @@ import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Container } from "@/components/primitives/Container";
 import { Button } from "@/components/primitives/Button";
+import { PeacockEye } from "@/components/three/PeacockEye";
 import { TOOLS } from "@/data/about";
 import { SITE_CONFIG, bookingHref } from "@/lib/site-config";
 
 /**
  * Centred portrait hero: role on the left, intro on the right, the figure in
- * the middle with the name set across its base. The figure is
+ * the middle and the name set across its faded base. The figure is
  * public/about/hero-figure.webp — regenerate it with
  * `node scripts/make-hero-figure.mjs <cut-out.png>` to swap in the 3D character.
  */
@@ -30,7 +31,7 @@ export function Hero({ years }: { years: number }) {
 
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,32rem)_1fr] lg:gap-8">
           {/* Left: role */}
-          <div className="hero-in order-2 text-center lg:order-1 lg:text-left" style={{ animationDelay: "0.25s" }}>
+          <div className="hero-in order-3 text-center lg:order-1 lg:text-left" style={{ animationDelay: "0.25s" }}>
             <span aria-hidden="true" className="mx-auto block h-[1.5px] w-14 bg-ink lg:mx-0" />
             <p className="mt-5 font-display text-[clamp(1.5rem,2.1vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
               Product Designer
@@ -40,13 +41,25 @@ export function Hero({ years }: { years: number }) {
             <p className="mt-4 font-mono text-mono-label uppercase text-ash">{years}+ years · Design + code</p>
           </div>
 
-          {/* Centre: figure + name */}
+          {/* Centre: figure */}
           <div className="order-1 lg:order-2">
             <HeroFigure />
           </div>
 
+          {/* Name: overlaps the faded base of the figure, full width on desktop */}
+          <div
+            aria-hidden="true"
+            className="hero-in relative z-10 order-2 -mt-[0.62em] text-[clamp(2.5rem,9.5vw,9rem)] lg:order-4 lg:col-span-3 lg:-mt-[0.95em]"
+            style={{ animationDelay: "0.15s" }}
+          >
+            <p className="flex items-baseline justify-center whitespace-nowrap font-display font-bold leading-none tracking-[-0.04em] text-ink">
+              Arqum&nbsp;Usmani
+              <PeacockEye className="ml-[0.04em] h-[0.6em] align-baseline" />
+            </p>
+          </div>
+
           {/* Right: intro + CTAs */}
-          <div className="hero-in order-3 text-center lg:text-left" style={{ animationDelay: "0.35s" }}>
+          <div className="hero-in order-4 text-center lg:order-3 lg:text-left" style={{ animationDelay: "0.35s" }}>
             <p className="mx-auto max-w-[34ch] text-body text-graphite lg:mx-0">
               Hi, I&rsquo;m Arqum. I design <span className="text-ink">and build</span> calm, simple products out of complex enterprise, healthcare
               and industrial workflows.
@@ -86,7 +99,7 @@ export function Hero({ years }: { years: number }) {
   );
 }
 
-/** The portrait, tilting gently toward the cursor, with the name across its base. */
+/** The portrait, tilting gently toward the cursor. */
 function HeroFigure() {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -113,7 +126,11 @@ function HeroFigure() {
       }}
     >
       {/* Peacock glow + ring behind the figure */}
-      <div aria-hidden="true" className="absolute left-1/2 top-[38%] aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/20 blur-[70px]" />
+      {/* Soft peacock glow: a radial gradient, cheaper than a large blur filter. */}
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-[38%] aspect-square w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(11_110_121/0.16),rgb(11_110_121/0.06)_55%,transparent)]"
+      />
       <motion.div
         aria-hidden="true"
         style={{ x: shiftX }}
@@ -124,9 +141,19 @@ function HeroFigure() {
         style={reduceMotion ? undefined : { rotateX, rotateY }}
         className="hero-in relative mx-auto w-[78%] [transform-style:preserve-3d]"
       >
+        {/* The fade mask sits on this padded wrapper, not on the image: a masked
+            element inside a 3D-transformed layer can leave its edge row unmasked,
+            which showed as a thin line. The padding keeps that edge empty. */}
         <motion.div
+          className="pb-4"
           animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          style={{
+            maskImage: "linear-gradient(to bottom, black 48%, transparent 77%), linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
+            maskComposite: "intersect",
+            maskRepeat: "no-repeat",
+            maskSize: "100% 100%",
+          }}
         >
           <Image
             src="/about/hero-figure.webp"
@@ -136,27 +163,10 @@ function HeroFigure() {
             priority
             sizes="(min-width: 1024px) 420px, 78vw"
             className="h-auto w-full select-none"
-            style={{
-              maskImage: "linear-gradient(to bottom, black 50%, transparent 80%), linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
-              maskComposite: "intersect",
-            }}
             draggable={false}
           />
         </motion.div>
       </motion.div>
-
-      {/* Name across the base of the figure */}
-      <div className="hero-in pointer-events-none absolute inset-x-0 bottom-[2%] text-center" style={{ animationDelay: "0.15s" }}>
-        <p aria-hidden="true" className="font-mono text-[clamp(0.7rem,1vw,0.85rem)] font-medium uppercase tracking-[0.7em] text-signal">
-          Arqum
-        </p>
-        <p
-          aria-hidden="true"
-          className="-mt-1 font-display text-[clamp(4.5rem,13vw,10rem)] font-semibold leading-[0.85] tracking-[-0.055em] text-ink"
-        >
-          Usmani<span className="text-signal">.</span>
-        </p>
-      </div>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, Raleway, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
@@ -23,15 +22,11 @@ const inter = Inter({
   display: "swap",
 });
 
-// Display face — self-hosted because General Sans isn't on Google Fonts.
-const generalSans = localFont({
-  src: [
-    { path: "./fonts/general-sans/GeneralSans-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/general-sans/GeneralSans-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/general-sans/GeneralSans-SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/general-sans/GeneralSans-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-general-sans",
+// Display face for headlines; Inter carries body copy.
+const raleway = Raleway({
+  variable: "--font-raleway",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -74,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${generalSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${raleway.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <SmoothScroll />
