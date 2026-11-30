@@ -62,7 +62,7 @@ export function ContactForm() {
           {...register("name")}
         />
         {errors.name && (
-          <p id="name-error" className="mt-2 text-body-s text-[#ff7a66]">
+          <p id="name-error" className="mt-2 text-body-s text-[#b42318]">
             {errors.name.message}
           </p>
         )}
@@ -84,7 +84,7 @@ export function ContactForm() {
           {...register("email")}
         />
         {errors.email && (
-          <p id="email-error" className="mt-2 text-body-s text-[#ff7a66]">
+          <p id="email-error" className="mt-2 text-body-s text-[#b42318]">
             {errors.email.message}
           </p>
         )}
@@ -112,7 +112,7 @@ export function ContactForm() {
           ))}
         </div>
         {errors.type && (
-          <p className="mt-2 text-body-s text-[#ff7a66]">{errors.type.message}</p>
+          <p className="mt-2 text-body-s text-[#b42318]">{errors.type.message}</p>
         )}
       </div>
 
@@ -131,7 +131,7 @@ export function ContactForm() {
           {...register("message")}
         />
         {errors.message && (
-          <p id="message-error" className="mt-2 text-body-s text-[#ff7a66]">
+          <p id="message-error" className="mt-2 text-body-s text-[#b42318]">
             {errors.message.message}
           </p>
         )}

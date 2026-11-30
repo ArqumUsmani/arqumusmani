@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Button } from "@/components/primitives/Button";
@@ -21,6 +22,9 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  // On the home page the hero carries its own CTAs, so the nav's waits until you scroll.
+  const pathname = usePathname();
+  const showCta = condensed || pathname !== "/";
 
   useEffect(() => {
     let raf = 0;
@@ -45,7 +49,7 @@ export function Header() {
           "pointer-events-auto flex h-14 items-center justify-between gap-6 rounded-full border-[1.5px] pl-5 pr-2 md:h-16 md:pl-6",
           "transition-[background-color,border-color,box-shadow] duration-500",
           condensed
-            ? "w-auto border-mist bg-paper/75 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl reduce-transparency:bg-paper reduce-transparency:backdrop-blur-none"
+            ? "w-auto border-mist bg-paper/75 shadow-[0_10px_40px_-16px_rgb(17_17_17/0.25)] backdrop-blur-xl reduce-transparency:bg-paper reduce-transparency:backdrop-blur-none"
             : "w-full max-w-[calc(var(--container-page)-2rem)] border-transparent bg-transparent",
         )}
       >
@@ -72,7 +76,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className={cn("hidden transition-opacity duration-300 md:block", showCta ? "opacity-100" : "pointer-events-none opacity-0")} inert={!showCta}>
           <Button href={bookingHref()} event="cta_book_call" icon="arrow-up-right" className="h-12! px-5!">
             Book a call
           </Button>

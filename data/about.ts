@@ -1,6 +1,6 @@
 /**
  * Everything on the home page that isn't career history or project data:
- * capabilities, process, recognition, interests and engagement models.
+ * capabilities, clients, tools, interests and engagement models.
  */
 
 export const CAPABILITIES = [
@@ -8,28 +8,24 @@ export const CAPABILITIES = [
     id: "design",
     title: "Product design",
     lead: "From fuzzy requirement to a flow people don't have to think about.",
-    items: ["User flows & information architecture", "Interaction & UI design", "Design systems", "Prototyping in Figma", "Requirements → design with BA & Ops"],
+    tags: ["UX flows", "UI design", "Design systems"],
   },
   {
     id: "build",
     title: "Front-end engineering",
     lead: "I build what I design, so the details don't get lost in handoff.",
-    items: ["React · Next.js · TypeScript", "Angular · Angular Material", "Tailwind CSS · HTML · CSS", "Motion & interaction", "Pairing with dev teams through delivery"],
+    tags: ["React", "Next.js", "Angular"],
   },
   {
     id: "domain",
     title: "Hard domains",
     lead: "Regulated, industrial and enterprise software, where getting it wrong costs real money.",
-    items: ["Healthcare: FHIR, HL7, encrypted patient data", "IoT: RFID, fuel probes, PTS, kiosks", "Enterprise: HCM, payroll, ERP", "AI products for everyday users"],
+    tags: ["Healthcare", "IoT", "HCM & ERP"],
   },
 ] as const;
 
-export const PROCESS = [
-  { step: "01", title: "Understand", body: "Talk to the people doing the work. Map the real task, not the requested screen." },
-  { step: "02", title: "Simplify", body: "Cut steps, clicks and decisions until only the essential ones are left." },
-  { step: "03", title: "Design", body: "High-fidelity flows and systems in Figma, built to be developed, not just presented." },
-  { step: "04", title: "Ship", body: "Build it or pair with the team building it, until what's live matches what was designed." },
-] as const;
+/** Client names only, never logos: most of this work is under NDA. */
+export const CLIENTS = ["PSO", "Pfizer", "Engro Polymer", "Byco", "Tapal", "CDC", "Stella", "CloudFruit", "Enwage"] as const;
 
 export const TOOLS = [
   "Figma",
@@ -43,27 +39,6 @@ export const TOOLS = [
   "GitHub",
   "Claude Code",
   "ChatGPT",
-] as const;
-
-export const RECOGNITION = [
-  {
-    id: "eotm",
-    kicker: "June 2022",
-    title: "Employee of the Month",
-    body: "UI department, Stella Technology.",
-  },
-  {
-    id: "maxfoster",
-    kicker: "Certificate",
-    title: "Business Communication Learning Journey",
-    body: "MaxFoster Global, completed through Stella Technology.",
-  },
-  {
-    id: "wit",
-    kicker: "Campaign",
-    title: "Women in Tech",
-    body: "Shot and edited the campaign video with Stella's media team.",
-  },
 ] as const;
 
 /**

@@ -8,11 +8,11 @@ import type { InterestModel } from "@/data/about";
 
 /**
  * Small procedural models — primitives only, no .glb downloads. Palette is
- * the site's: ink-dark bodies, bone details, one lime accent each.
+ * the site's: ink-dark bodies, warm-grey details, one peacock accent each.
  */
 const INK = "#232322";
-const BONE = "#f2efe8";
-const ACCENT = "#e9a23b";
+const BONE = "#d3cfc6";
+const ACCENT = "#0b6e79";
 
 type ObjectProps = { hovered: boolean; visible: boolean };
 

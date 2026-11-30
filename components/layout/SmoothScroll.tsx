@@ -2,15 +2,11 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Skipped entirely under prefers-reduced-motion: smoothing is a motion
 // effect, and native scroll is the correct fallback, not just a degraded one.
 //
-// Lenis drives its own requestAnimationFrame loop (not GSAP's ticker — that
-// coupling was implicated in an earlier scroll-stall bug). ScrollTrigger is
-// just a passive listener on Lenis's scroll event so components like
-// SplitText stay in sync with the smoothed position.
+// Lenis drives its own requestAnimationFrame loop.
 export function SmoothScroll() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,8 +36,6 @@ export function SmoothScroll() {
     }
     document.addEventListener("click", onAnchorClick, true);
 
-    lenis.on("scroll", ScrollTrigger.update);
-
     let frameId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -60,12 +54,8 @@ export function SmoothScroll() {
     // layout, so its own box never grows no matter how tall the content
     // gets — a ResizeObserver on it only ever fires on real viewport
     // resizes. <body> uses `min-h-full` instead, so its box genuinely grows
-    // with content, and re-measuring on every change keeps Lenis (and
-    // ScrollTrigger's own trigger positions) honest.
-    const resizeObserver = new ResizeObserver(() => {
-      lenis.resize();
-      ScrollTrigger.refresh();
-    });
+    // with content, and re-measuring on every change keeps Lenis honest.
+    const resizeObserver = new ResizeObserver(() => lenis.resize());
     resizeObserver.observe(document.body);
 
     return () => {

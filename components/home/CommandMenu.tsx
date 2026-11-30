@@ -93,7 +93,7 @@ export function CommandMenu() {
             exit={{ y: reduceMotion ? 0 : 8, scale: reduceMotion ? 1 : 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]"
+            className="w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog shadow-[0_40px_80px_-20px_rgb(17_17_17/0.35)]"
           >
             <input
               ref={input}
