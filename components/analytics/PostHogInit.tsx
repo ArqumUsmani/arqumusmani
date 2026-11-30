@@ -5,7 +5,7 @@ import { useEffect } from "react";
 // PostHog init. Must run AFTER hydration, not in instrumentation-client.ts:
 // posthog.init() synchronously injects a <script> into the DOM (its remote
 // config loader), and doing that before React hydrates <body> displaces the
-// theme no-flash script and triggers a hydration mismatch.
+// body and triggers a hydration mismatch.
 //
 // Everything is gated on NEXT_PUBLIC_POSTHOG_KEY — dormant with no env var.
 // GA4 is loaded separately via <GoogleAnalytics> in app/layout.tsx.
@@ -39,15 +39,6 @@ export function PostHogInit() {
           capture_pageleave: true,
         });
 
-        // Super-property: which theme the visitor is in, attached to every
-        // event this session so behaviour can be segmented by dark/light.
-        try {
-          posthog.register({
-            theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
-          });
-        } catch {
-          /* non-fatal */
-        }
       })
       .catch(() => {
         started = false; // let a later mount retry if the chunk failed to load

@@ -2,7 +2,7 @@
 // Fails the build if any content reachable by URL still contains TODO,
 // Lorem(-ipsum), or "placeholder" text. Case studies are always reachable
 // (no draft flag in the schema); notes are only checked when published:
-// true, matching what generateStaticParams actually emits.
+// true (blog posts in content/blog), matching what can actually go live.
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -34,7 +34,7 @@ async function checkDir(dir, { onlyPublished }) {
 }
 
 const workViolations = await checkDir(path.join(process.cwd(), "content/work"), { onlyPublished: false });
-const noteViolations = await checkDir(path.join(process.cwd(), "content/notes"), { onlyPublished: true });
+const noteViolations = await checkDir(path.join(process.cwd(), "content/blog"), { onlyPublished: true });
 
 const all = [...workViolations, ...noteViolations];
 

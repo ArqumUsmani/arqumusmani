@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
-import { ViewTransition } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/primitives/Container";
-import { Section } from "@/components/primitives/Section";
 import { Reveal } from "@/components/primitives/Reveal";
-import { MonoLabel } from "@/components/primitives/MonoLabel";
+import { Button } from "@/components/primitives/Button";
 import { MetaBar } from "@/components/work/MetaBar";
 import { ConfidentialNotice } from "@/components/work/ConfidentialNotice";
 import { ReadingProgress } from "@/components/work/ReadingProgress";
 import { ChainedNav } from "@/components/work/ChainedNav";
 import { getAllWork, getWorkBySlug, getAdjacentWork } from "@/lib/content/work";
-import { preventOrphans } from "@/lib/typography";
 import { JsonLd } from "@/components/JsonLd";
 import { creativeWorkJsonLd } from "@/lib/json-ld";
+import { bookingHref } from "@/lib/site-config";
 
 export async function generateStaticParams() {
   const work = await getAllWork();
   return work.map((entry) => ({ slug: entry.frontmatter.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const entry = await getWorkBySlug(slug);
   if (!entry) return {};
@@ -44,107 +38,131 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkCaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function WorkCaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const entry = await getWorkBySlug(slug);
   if (!entry) notFound();
 
-  const { frontmatter, content } = entry;
+  const { frontmatter: fm, content } = entry;
   const next = await getAdjacentWork(slug);
 
   return (
     <>
-      <JsonLd data={creativeWorkJsonLd(frontmatter)} />
+      <JsonLd data={creativeWorkJsonLd(fm)} />
       <ReadingProgress />
 
-      <Section className="pb-0 pt-16 md:pt-24">
+      <section className="pt-32 md:pt-44">
         <Container>
           <Reveal inView={false}>
-            <MonoLabel as="p" className="mb-6">
-              {frontmatter.domain} · {frontmatter.year}
-            </MonoLabel>
+            <p className="mb-6 flex flex-wrap items-center gap-3 font-mono text-mono-label uppercase text-ash">
+              <span className="text-signal">{fm.domain}</span>
+              <span className="h-px w-6 bg-mist" aria-hidden="true" />
+              {fm.client}
+              {fm.nda && <span className="rounded-full border border-mist px-2.5 py-1 text-[10px]">NDA</span>}
+            </p>
           </Reveal>
-          {/* Not wrapped in Reveal: gating this h1 behind Motion's own
-              opacity fade would cost LCP on a direct visit for no benefit.
-              The ViewTransition name is dormant now that the home page's
-              card grid (which used to provide the matching source element
-              for a shared-element morph) has been removed — harmless to
-              leave in place if a card-based entry point returns later. */}
-          <ViewTransition name={`work-title-${frontmatter.slug}`}>
-            <h1 className="max-w-[22ch] text-display-l text-ink">{preventOrphans(frontmatter.title)}</h1>
-          </ViewTransition>
+          {/* Not wrapped in Reveal: it's the LCP element on a direct visit. */}
+          <h1 className="max-w-[22ch] font-display text-display-l text-ink">{fm.title}</h1>
           <Reveal inView={false} index={1}>
-            <p className="mt-6 max-w-[60ch] text-body-l text-graphite">{frontmatter.thesis}</p>
+            <p className="mt-6 max-w-[60ch] text-body-l text-graphite">{fm.thesis}</p>
           </Reveal>
-          {frontmatter.confidential && (
-            <Reveal inView={false} index={2} className="mt-8">
-              <ConfidentialNotice />
-            </Reveal>
-          )}
+          <Reveal inView={false} index={2} className="mt-8 flex flex-wrap items-center gap-3">
+            {fm.liveUrl ? (
+              <Button href={fm.liveUrl} event="case_live_link" icon="arrow-up-right">
+                See it live
+              </Button>
+            ) : (
+              <Button href={bookingHref()} event="cta_walkthrough" icon="arrow-up-right">
+                Walkthrough on a call
+              </Button>
+            )}
+            {fm.nda && <ConfidentialNotice />}
+          </Reveal>
         </Container>
 
-        <div className="mt-12 w-full border-y border-mist bg-fog md:mt-16">
-          <ViewTransition name={`work-image-${frontmatter.slug}`}>
-            <Image
-              src={frontmatter.cover}
-              alt={`Cover image for ${frontmatter.title}`}
-              width={1920}
-              height={1200}
-              priority
-              sizes="100vw"
-              className="h-auto max-h-[70vh] w-full object-cover"
-            />
-          </ViewTransition>
-        </div>
-      </Section>
+        <Container className="mt-12 md:mt-16">
+          <div className="overflow-hidden rounded-[var(--radius-2xl)] border border-mist bg-fog">
+            <Image src={fm.cover} alt={`Illustration for ${fm.title}`} width={1600} height={1000} priority unoptimized className="h-auto w-full" />
+          </div>
+        </Container>
+      </section>
 
-      <MetaBar
-        role={frontmatter.role}
-        team={frontmatter.team}
-        timeline={frontmatter.timeline}
-        platform={frontmatter.platform}
-        domain={frontmatter.domain}
-        year={frontmatter.year}
-      />
+      <MetaBar role={fm.role} timeline={fm.timeline} platform={fm.platform} domain={fm.domain} via={fm.via} team={fm.team} />
 
-      {frontmatter.gallery.length > 0 && (
-        <Section className="pb-0">
+      <section className="py-20 md:py-28">
+        <Container>
+          <div className="grid gap-10 md:grid-cols-12">
+            <Reveal className="md:col-span-4">
+              <p className="font-mono text-mono-label uppercase text-ash">Impact</p>
+            </Reveal>
+            <ul className="md:col-span-8">
+              {fm.impact.map((item, i) => (
+                <li key={item} className="border-b border-mist first:border-t">
+                  <Reveal index={i} className="flex gap-5 py-5">
+                    <span className="font-mono text-mono-label text-signal">0{i + 1}</span>
+                    <span className="text-body-l text-ink">{item}</span>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {fm.stack.length > 0 && (
+            <div className="mt-12 grid gap-10 md:grid-cols-12">
+              <p className="font-mono text-mono-label uppercase text-ash md:col-span-4">Scope & stack</p>
+              <ul className="flex flex-wrap gap-2 md:col-span-8">
+                {fm.stack.map((item) => (
+                  <li key={item} className="rounded-full border border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Container>
+      </section>
+
+      {fm.gallery.length > 0 && (
+        <section className="pb-20">
           <Container>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8">
-              {frontmatter.gallery.map((src, i) => (
-                <div key={src} className="border border-mist bg-fog">
-                  <Image
-                    src={src}
-                    alt={`${frontmatter.title}: gallery image ${i + 1}`}
-                    width={1600}
-                    height={1000}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="h-auto w-full"
-                  />
+              {fm.gallery.map((src, i) => (
+                <div key={src} className="overflow-hidden rounded-[var(--radius-xl)] border border-mist bg-fog">
+                  <Image src={src} alt={`${fm.title}: image ${i + 1}`} width={1600} height={1000} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full" />
                 </div>
               ))}
             </div>
           </Container>
-        </Section>
+        </section>
       )}
 
-      <Section>
+      <section className="border-t border-mist py-20 md:py-28">
         <Container>
-          <article>{content}</article>
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-8 md:col-start-5">
+              <article>{content}</article>
+            </div>
+          </div>
         </Container>
-      </Section>
+      </section>
 
-      {next && (
-        <ChainedNav
-          slug={next.frontmatter.slug}
-          title={next.frontmatter.title}
-          domain={next.frontmatter.domain}
-        />
-      )}
+      <section className="pb-20 md:pb-28">
+        <Container>
+          <div className="card-hairline flex flex-col items-start justify-between gap-8 p-8 md:flex-row md:items-center md:p-12">
+            <div>
+              <p className="font-mono text-mono-label uppercase text-ash">{fm.nda ? "Want the full story?" : "Like what you see?"}</p>
+              <p className="mt-3 max-w-[30ch] font-display text-display-m text-ink">
+                {fm.nda ? "I'll walk you through the real screens on a call." : "Let's talk about what you're building."}
+              </p>
+            </div>
+            <Button href={bookingHref()} size="lg" magnetic event="cta_book_call" icon="arrow-up-right">
+              Book a 20-min call
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      {next && <ChainedNav slug={next.frontmatter.slug} title={next.frontmatter.title} domain={next.frontmatter.domain} />}
     </>
   );
 }

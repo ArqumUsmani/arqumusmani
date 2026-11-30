@@ -6,7 +6,7 @@ import { preventOrphans } from "@/lib/typography";
 
 export default function NotFound() {
   return (
-    <Section className="flex min-h-[calc(100vh-6rem)] items-center pt-16 md:min-h-[calc(100vh-7rem)] md:pt-24">
+    <Section className="flex min-h-[100svh] items-center pt-32 md:pt-40">
       <Container>
         <MonoLabel as="p" className="mb-6">
           404

@@ -1,103 +1,170 @@
 /**
- * Single source of truth for employment history. The About page timeline
- * and the home page's "Designed for" credibility strip both render from
- * this list, and SITE_CONFIG's "N+ years" copy is derived from
- * CAREER_START_YEAR rather than hand-typed — so none of these can drift
- * out of sync with each other again.
+ * Single source of truth for employment history. The home page Journey
+ * timeline, the glance-strip stats and SITE_CONFIG's "N+ years" copy all
+ * derive from this list, so none of them can drift out of sync.
  *
- * Case studies (content/work/*.mdx) are project engagements, not employers,
- * and keep their own `year`/`timeline` frontmatter as the source of truth
- * for that project's dates. `caseStudySlug` below just links an employer
- * to the case study that documents work done there, where one exists.
+ * Content still to confirm with Arqum is tracked in CONTENT-TODO.md at the
+ * repo root (internship roles/dates in particular) — not as visible
+ * placeholder copy here.
  */
+
+export type YearMonth = { year: number; month?: number };
+
 export type CareerEntry = {
+  id: string;
   org: string;
   role: string;
-  startYear: number;
-  /** "Present" for the current role. */
-  endYear: number | "Present";
+  /** null = dates not confirmed yet; the timeline shows `periodLabel` instead. */
+  start: YearMonth | null;
+  end: YearMonth | "Present" | null;
+  /** Used when start/end are null. */
+  periodLabel?: string;
   /**
-   * "part-time" entries ran concurrently alongside a full-time role rather
-   * than sequentially — CloudFruit and CloudBloom both ran during the
-   * Stella Technology tenure, not after it.
+   * "main" entries sit on the timeline spine. "parallel" entries ran
+   * alongside a main role and render as a branch off the spine.
    */
-  commitment: "full-time" | "part-time";
-  /** content/work/<slug>.mdx — the public case study for work done here. */
-  caseStudySlug?: string;
-  /** Named products, for employers that ship more than one (e.g. CloudFruit). */
+  track: "main" | "parallel";
+  kind: "full-time" | "part-time" | "internship" | "freelance";
+  summary: string;
+  clients?: string[];
   products?: string[];
-  /**
-   * One-line scope (team size, what I owned) for entries with no case
-   * study to pull `frontmatter.team` from. Entries that do have a
-   * caseStudySlug source this from the case study instead — see
-   * app/about/page.tsx — so it isn't set here for those.
-   */
-  scope?: string;
-  /**
-   * Whether this entry counts toward the site's "N+ years" positioning
-   * claim. Defaults to true. Freelance is real work history (kept in the
-   * timeline) but is excluded from the headline years figure, which counts
-   * from the first full-time UI/UX role instead.
-   */
+  highlights: string[];
+  /** Flagship case studies (content/work/<slug>.mdx) from this role. */
+  caseStudies?: string[];
+  /** Counts toward the "N+ years" figure. Defaults to true. */
   countsTowardExperience?: boolean;
 };
 
 export const CAREER: CareerEntry[] = [
-  { org: "Oak Street Technologies", role: "Product Designer", startYear: 2025, endYear: "Present", commitment: "full-time" },
   {
-    org: "CloudFruit",
-    role: "Lead Designer",
-    startYear: 2023,
-    endYear: 2025,
-    commitment: "part-time",
-    products: ["Hiibo", "OneXerp"],
-    caseStudySlug: "hiibo-ai-chat",
+    id: "internships",
+    org: "Jetnetix · Edge On Solutions",
+    role: "Design & development intern",
+    start: null,
+    end: null,
+    periodLabel: "Early career",
+    track: "main",
+    kind: "internship",
+    summary: "Where it started: two internships learning how real product teams design, build and ship.",
+    highlights: ["First production work across design and front-end"],
+    countsTowardExperience: false,
   },
-  { org: "CloudBloom", role: "Product Designer", startYear: 2023, endYear: 2025, commitment: "part-time", caseStudySlug: "cloudbloom" },
-  { org: "Stella Technology", role: "UI/UX Engineer", startYear: 2022, endYear: 2025, commitment: "full-time", caseStudySlug: "equinox-emr" },
   {
+    id: "ingenious",
     org: "Ingenious Digital Systems",
-    role: "UI/UX Designer & Front End Developer",
-    startYear: 2019,
-    endYear: 2021,
-    commitment: "full-time",
-    scope: "Kiosk, vehicle-tracking, and industrial automation interfaces for CDC Pakistan, Engro Pakistan, and Sindh Solid Waste Management.",
+    role: "UI/UX Designer & Front-end Developer",
+    start: { year: 2019, month: 3 },
+    end: { year: 2021, month: 12 },
+    track: "main",
+    kind: "full-time",
+    summary:
+      "Designed and built enterprise, IoT and automation software for some of Pakistan's largest energy, manufacturing and pharma companies.",
+    clients: ["PSO", "CDC", "Engro Polymer", "Tapal", "Byco Petroleum", "Pfizer"],
+    highlights: [
+      "Byco: end-to-end fuel-station automation — PTS tank data, fuel-level probes, dispenser metering, one monitoring portal",
+      "Engro Polymer: RFID vehicle in/out tracking that replaced manual paper logs",
+      "CDC: a CNIC-scanning visitor kiosk that replaced the reception desk",
+      "PSO & Pfizer: employee and inventory management systems",
+      "Tapal: SMD display layouts for live vehicle departure information",
+    ],
+    caseStudies: ["byco-fuel-automation", "engro-rfid-fleet", "cdc-visitor-kiosk"],
   },
   {
-    org: "Freelance",
-    role: "Design & front-end, Karachi",
-    startYear: 2017,
-    endYear: 2019,
-    commitment: "full-time",
+    id: "stella",
+    org: "Stella Technology",
+    role: "UI/UX Engineer",
+    start: { year: 2022, month: 2 },
+    end: { year: 2025, month: 9 },
+    track: "main",
+    kind: "full-time",
+    summary:
+      "Designed and built the interfaces for US healthcare products (EMR / PHR) where patient data is encrypted end to end and regulation is strict.",
+    products: ["Health e Connections", "Sequent Web Admin", "Equinox PHR"],
+    highlights: [
+      "Designed the full interface for Health e Connections and Sequent Web Admin",
+      "Worked with FHIR, HL7 and encrypted patient data under US healthcare regulation",
+      "Built the production UI in Angular + Angular Material and unblocked other developers",
+      "Employee of the Month, June 2022 — UI department",
+      "Shot and edited the company's Women in Tech campaign with the media team",
+      "Certified: Business Communication Learning Journey, MaxFoster Global",
+    ],
+    caseStudies: ["stella-health-platform"],
+  },
+  {
+    id: "cloudfruit",
+    org: "CloudFruit",
+    role: "Product Designer (part-time) — sole designer",
+    start: { year: 2024, month: 7 },
+    end: { year: 2025, month: 7 },
+    track: "parallel",
+    kind: "part-time",
+    summary:
+      "Alongside Stella: the only designer on Hiiboo, an AI assistant for first-time AI users — web app and mobile app, from a blank canvas.",
+    products: ["Hiiboo", "OneXerp", "CloudBloom"],
+    highlights: [
+      "Designed Hiiboo's web and mobile apps from scratch",
+      "Revamped the OneXerp ERP portal end to end",
+      "Designed the CloudBloom website",
+    ],
+    caseStudies: ["hiiboo"],
+  },
+  {
+    id: "oak-street",
+    org: "Oak Street Technologies",
+    role: "Product Designer — Enwage",
+    start: { year: 2025, month: 10 },
+    end: "Present",
+    track: "main",
+    kind: "full-time",
+    summary:
+      "Own the product design of Enwage, a cloud HCM & payroll platform: new features, simpler flows, fewer clicks.",
+    products: ["Enwage"],
+    highlights: [
+      "Redesigned user flows to cut clicks and manual effort across the product",
+      "Turn BA and Ops requirements into shippable designs",
+      "Hand off to and pair with the front-end team through development",
+      "Design backup across the wider design & development department",
+    ],
+    caseStudies: ["enwage-hcm"],
+  },
+  {
+    id: "freelance",
+    org: "Independent",
+    role: "Freelance product designer & developer",
+    start: { year: 2019 },
+    end: "Present",
+    track: "parallel",
+    kind: "freelance",
+    summary: "Selected freelance work for founders and small teams — brand sites, storefronts and product UI, designed and built.",
+    products: ["Techventics", "The Laundry & Co", "Wafiq Superstores"],
+    highlights: ["Design + build, end to end", "Recent: Techventics, The Laundry & Co, Wafiq Superstores"],
     countsTowardExperience: false,
   },
 ];
 
-/** Full career span, including freelance — used for the About page timeline. */
-export const CAREER_START_YEAR = Math.min(...CAREER.map((entry) => entry.startYear));
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/**
- * "N+ years" positioning figure — counts from the first full-time UI/UX
- * role, not total career span. See `countsTowardExperience` above.
- */
-export const PROFESSIONAL_START_YEAR = Math.min(
-  ...CAREER.filter((entry) => entry.countsTowardExperience !== false).map((entry) => entry.startYear),
-);
-
-/** Real employers, excluding Freelance (not a company). For the hero facts panel. */
-export const COMPANIES_COUNT = CAREER.filter((entry) => entry.countsTowardExperience !== false).length;
-
-/**
- * Distinct shipped products — each entry's named `products` where given,
- * otherwise one per `caseStudySlug` (a case study documents one product).
- * Entries with neither (no public case study yet, or no case study at all)
- * don't contribute a counted product. For the hero facts panel.
- */
-export const PRODUCTS_SHIPPED_COUNT = CAREER.reduce(
-  (sum, entry) => sum + (entry.products?.length ?? (entry.caseStudySlug ? 1 : 0)),
-  0,
-);
+function formatYearMonth(value: YearMonth): string {
+  return value.month ? `${MONTHS[value.month - 1]} ${value.year}` : String(value.year);
+}
 
 export function formatCareerPeriod(entry: CareerEntry): string {
-  return `${entry.startYear}–${entry.endYear}`;
+  if (!entry.start) return entry.periodLabel ?? "";
+  const end = entry.end === "Present" ? "Present" : entry.end ? formatYearMonth(entry.end) : "";
+  return `${formatYearMonth(entry.start)} — ${end}`;
 }
+
+const dated = CAREER.filter((entry) => entry.start !== null);
+
+/** First year of professional (non-internship, non-freelance) work. */
+export const PROFESSIONAL_START_YEAR = Math.min(
+  ...dated.filter((entry) => entry.countsTowardExperience !== false).map((entry) => entry.start!.year),
+);
+
+/** Companies worked with, as an employee or contractor (excludes freelance & internships). */
+export const COMPANIES_COUNT = CAREER.filter(
+  (entry) => entry.kind === "full-time" || entry.kind === "part-time",
+).length;
+
+/** The role currently held — for the hero / nav. */
+export const CURRENT_ROLE = CAREER.find((entry) => entry.end === "Present" && entry.kind === "full-time");

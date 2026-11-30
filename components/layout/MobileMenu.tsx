@@ -2,18 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AvailabilityPill } from "@/components/layout/AvailabilityPill";
+import { Button } from "@/components/primitives/Button";
+import { NAV_ITEMS } from "@/lib/nav";
+import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 import { DURATION, EASE_ENTER } from "@/lib/motion";
-
-// Kept in sync with components/layout/Header.tsx's NAV_ITEMS — Notes lives
-// in the footer only, not the primary nav (see that file for why).
-const NAV_ITEMS = [
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
 
 type MobileMenuProps = {
   open: boolean;
@@ -22,7 +15,6 @@ type MobileMenuProps = {
 };
 
 export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
-  const pathname = usePathname();
   const dialogRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -33,9 +25,7 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled])',
-    );
+    const focusables = dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
     focusables?.[0]?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
@@ -44,10 +34,8 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
         return;
       }
       if (event.key !== "Tab" || !focusables || focusables.length === 0) return;
-
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -73,58 +61,50 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : DURATION.element, ease: EASE_ENTER }}
-          className="fixed inset-0 z-[60] flex flex-col bg-paper md:hidden"
+          initial={{ opacity: 0, clipPath: reduceMotion ? "inset(0)" : "circle(0% at 90% 4%)" }}
+          animate={{ opacity: 1, clipPath: "circle(150% at 90% 4%)" }}
+          exit={{ opacity: 0, clipPath: reduceMotion ? "inset(0)" : "circle(0% at 90% 4%)" }}
+          transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE_ENTER }}
+          className="pointer-events-auto fixed inset-0 z-[60] flex flex-col bg-paper md:hidden"
         >
-          <div className="flex items-center justify-between px-[clamp(1.25rem,5vw,6rem)] py-6">
-            <span className="font-medium text-body">Arqum Usmani</span>
+          <div className="flex items-center justify-between px-6 py-5">
+            <span className="font-display text-body font-semibold">{SITE_CONFIG.name}</span>
             <button
               type="button"
               onClick={onClose}
-              className="p-2 font-mono text-mono-label uppercase"
+              className="grid h-10 place-items-center rounded-full border border-mist px-4 font-mono text-mono-label uppercase"
             >
               Close
             </button>
           </div>
 
-          <nav
-            aria-label="Primary"
-            className="flex flex-1 flex-col justify-center gap-2 px-[clamp(1.25rem,5vw,6rem)]"
-          >
-            {NAV_ITEMS.map((item, i) => {
-              const isActive = pathname.startsWith(item.href);
-              return (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: reduceMotion ? 0 : DURATION.section,
-                    delay: reduceMotion ? 0 : i * 0.06,
-                    ease: EASE_ENTER,
-                  }}
-                >
-                  <Link
-                    href={item.href}
-                    onClick={onClose}
-                    aria-current={isActive ? "page" : undefined}
-                    className="flex items-baseline gap-3 py-3 text-display-m text-ink"
-                  >
-                    {item.label}
-                    {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-                    )}
-                  </Link>
-                </motion.div>
-              );
-            })}
+          <nav aria-label="Primary" className="flex flex-1 flex-col justify-center gap-1 px-6">
+            {NAV_ITEMS.map((item, i) => (
+              <motion.div
+                key={item.href}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : DURATION.section, delay: reduceMotion ? 0 : 0.1 + i * 0.06, ease: EASE_ENTER }}
+              >
+                <Link href={item.href} onClick={onClose} className="flex items-baseline gap-4 py-2 font-display text-[3rem] font-medium leading-none tracking-[-0.04em] text-ink">
+                  <span className="font-mono text-mono-label text-ash">0{i + 1}</span>
+                  {item.label}
+                </Link>
+              </motion.div>
+            ))}
           </nav>
 
-          <div className="px-[clamp(1.25rem,5vw,6rem)] py-8">
-            <AvailabilityPill />
+          <div className="space-y-6 px-6 pb-10">
+            <Button href={bookingHref()} event="cta_book_call" size="lg" className="w-full" icon="arrow-up-right">
+              Book a call
+            </Button>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {SOCIAL_LINKS.map((link) => (
+                <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="font-mono text-mono-label uppercase text-ash">
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </div>
         </motion.div>
       )}

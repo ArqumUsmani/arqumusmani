@@ -1,7 +1,8 @@
 export function ConfidentialNotice() {
   return (
-    <p className="border-l-2 border-mist py-1 pl-4 font-mono text-mono-label uppercase text-ash" data-confidential-notice="">
-      Client details withheld. Visuals genericised. Metrics shown as relative change.
+    <p className="inline-flex items-center gap-2 rounded-full border border-mist px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ash" data-confidential-notice="">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ash" />
+      Under NDA · visuals redrawn · details on request
     </p>
   );
 }

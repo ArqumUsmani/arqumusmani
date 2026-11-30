@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { getInterTightMedium } from "@/lib/og-font";
 
-const INK = "#0b0b0b";
-const PAPER = "#fafaf8";
-const ASH = "#6e6e6a";
-const SIGNAL = "#b4531f";
+const INK = "#0e0e0e";
+const PAPER = "#f2efe8";
+const ASH = "#8a8883";
+const SIGNAL = "#c6ff3d";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 

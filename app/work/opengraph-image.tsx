@@ -7,6 +7,6 @@ export const contentType = "image/png";
 export default async function Image() {
   return renderOgImage({
     eyebrow: "Arqum Usmani · Work",
-    title: "Case studies from healthcare, AI, and SaaS.",
+    title: "Case studies from healthcare, industrial IoT, enterprise and AI.",
   });
 }
