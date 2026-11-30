@@ -42,7 +42,7 @@ export function Header() {
         layout={!reduceMotion}
         transition={{ type: "spring", stiffness: 260, damping: 32 }}
         className={cn(
-          "pointer-events-auto flex h-14 items-center justify-between gap-6 rounded-full border pl-5 pr-2 md:h-16 md:pl-6",
+          "pointer-events-auto flex h-14 items-center justify-between gap-6 rounded-full border-[1.5px] pl-5 pr-2 md:h-16 md:pl-6",
           "transition-[background-color,border-color,box-shadow] duration-500",
           condensed
             ? "w-auto border-mist bg-paper/75 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl reduce-transparency:bg-paper reduce-transparency:backdrop-blur-none"

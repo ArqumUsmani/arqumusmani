@@ -18,7 +18,7 @@ export function SectionHeading({ index, eyebrow, title, lead, className, aside }
         <Reveal>
           <p className="mb-6 flex items-center gap-3 font-mono text-mono-label uppercase text-ash">
             <span className="text-signal">({index})</span>
-            <span className="h-px w-8 bg-mist" aria-hidden="true" />
+            <span className="h-[1.5px] w-8 bg-mist" aria-hidden="true" />
             {eyebrow}
           </p>
         </Reveal>
@@ -41,13 +41,13 @@ export function NextUp({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
-      className="group mt-20 flex items-center justify-between border-t border-mist pt-6 font-mono text-mono-label uppercase text-ash transition-colors hover:text-ink md:mt-28"
+      className="group mt-20 flex items-center justify-between border-t-[1.5px] border-mist pt-6 font-mono text-mono-label uppercase text-ash transition-colors hover:text-ink md:mt-28"
     >
       <span>
         Next <span className="mx-2 text-mist">/</span>
         <span className="text-ink">{label}</span>
       </span>
-      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full border border-mist transition-all duration-300 group-hover:translate-y-1 group-hover:border-signal group-hover:text-signal">
+      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-mist transition-all duration-300 group-hover:translate-y-1 group-hover:border-signal group-hover:text-signal">
         ↓
       </span>
     </a>

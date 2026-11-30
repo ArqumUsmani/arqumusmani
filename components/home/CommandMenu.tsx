@@ -93,7 +93,7 @@ export function CommandMenu() {
             exit={{ y: reduceMotion ? 0 : 8, scale: reduceMotion ? 1 : 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] border border-mist bg-fog shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]"
+            className="w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]"
           >
             <input
               ref={input}
@@ -117,7 +117,7 @@ export function CommandMenu() {
               placeholder="Jump to a section or action…"
               aria-label="Search sections and actions"
               aria-controls="cmdk-list"
-              className="w-full border-b border-mist bg-transparent px-5 py-4 text-body text-ink outline-none placeholder:text-ash"
+              className="w-full border-b-[1.5px] border-mist bg-transparent px-5 py-4 text-body text-ink outline-none placeholder:text-ash"
             />
             <ul id="cmdk-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
               {filtered.length === 0 && <li className="px-3 py-6 text-center text-body-s text-ash">No matches</li>}
@@ -143,7 +143,7 @@ export function CommandMenu() {
                 );
               })}
             </ul>
-            <p className="flex justify-between border-t border-mist px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
+            <p className="flex justify-between border-t-[1.5px] border-mist px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
               <span>↑↓ navigate · ↵ select</span>
               <span>esc to close</span>
             </p>

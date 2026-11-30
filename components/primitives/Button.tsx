@@ -27,7 +27,7 @@ type ButtonProps = {
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-signal text-paper hover:bg-ink",
-  ghost: "border border-mist text-ink hover:border-ink hover:bg-ink hover:text-paper",
+  ghost: "border-[1.5px] border-mist text-ink hover:border-ink hover:bg-ink hover:text-paper",
   quiet: "text-graphite hover:text-ink",
 };
 
@@ -70,7 +70,10 @@ export function Button({
   const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.6 });
   const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.6 });
 
-  const isExternal = external ?? /^(https?:|mailto:|tel:)/.test(href);
+  // Plain <a> for other origins, mail/tel, and static files (e.g. /resume.pdf):
+  // Next's <Link> would try to prefetch a file as a route and 404.
+  const isFile = /^\/[^#?]*\.[a-z0-9]{2,5}([?#]|$)/i.test(href);
+  const isExternal = external ?? (Boolean(download) || isFile || /^(https?:|mailto:|tel:)/.test(href));
   const classes = cn(
     "group relative inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full font-mono uppercase tracking-[0.08em] transition-colors duration-300",
     VARIANTS[variant],

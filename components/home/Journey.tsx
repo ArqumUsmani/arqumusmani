@@ -43,7 +43,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
   const current = ENTRIES[active];
 
   return (
-    <section id="journey" className="relative border-t border-mist py-24 md:py-36">
+    <section id="journey" className="relative border-t-[1.5px] border-mist py-24 md:py-36">
       <Container>
         <SectionHeading
           index="04"
@@ -86,13 +86,13 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
 
           {/* Timeline */}
           <ol ref={listRef} className="relative lg:col-span-8">
-            <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 w-px bg-mist" />
-            <motion.span aria-hidden="true" style={{ scaleY: reduceMotion ? 1 : fill }} className="absolute bottom-0 left-[7px] top-2 w-px origin-top bg-signal" />
+            <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 w-[1.5px] bg-mist" />
+            <motion.span aria-hidden="true" style={{ scaleY: reduceMotion ? 1 : fill }} className="absolute bottom-0 left-[7px] top-2 w-[1.5px] origin-top bg-signal" />
 
             {ENTRIES.map((entry, i) => (
               <li key={entry.id} data-entry={i} className={cn("relative pb-16 last:pb-0 md:pb-20", entry.track === "parallel" ? "pl-14 md:pl-24" : "pl-10 md:pl-14")}>
                 {entry.track === "parallel" ? (
-                  <span aria-hidden="true" className="absolute left-[7px] top-3 h-8 w-9 rounded-bl-2xl border-b border-l border-mist md:w-[4.25rem]" />
+                  <span aria-hidden="true" className="absolute left-[7px] top-3 h-8 w-9 rounded-bl-2xl border-b-[1.5px] border-l-[1.5px] border-mist md:w-[4.25rem]" />
                 ) : null}
                 <span
                   aria-hidden="true"
@@ -107,7 +107,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="font-mono text-mono-label uppercase text-ash">{formatCareerPeriod(entry)}</p>
                     {entry.track === "parallel" && (
-                      <span className="rounded-full border border-mist px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">In parallel</span>
+                      <span className="rounded-full border-[1.5px] border-mist px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">In parallel</span>
                     )}
                     {entry.end === "Present" && entry.kind === "full-time" && (
                       <span className="rounded-full bg-signal px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">Current</span>
@@ -120,7 +120,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   {(entry.clients || entry.products) && (
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label={entry.clients ? "Clients" : "Products"}>
                       {(entry.clients ?? entry.products)!.map((name) => (
-                        <li key={name} className="rounded-full border border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+                        <li key={name} className="rounded-full border-[1.5px] border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
                           {name}
                         </li>
                       ))}

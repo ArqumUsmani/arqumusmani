@@ -8,13 +8,13 @@ import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-grain relative overflow-hidden border-t border-mist py-24 md:py-36">
+    <section id="contact" className="bg-grain relative overflow-hidden border-t-[1.5px] border-mist py-24 md:py-36">
       <div aria-hidden="true" className="pointer-events-none absolute -right-[10vw] -top-[10vw] h-[50vw] w-[50vw] rounded-full bg-signal/10 blur-[140px]" />
       <Container className="relative z-10">
         <Reveal>
           <p className="flex items-center gap-3 font-mono text-mono-label uppercase text-ash">
             <span className="text-signal">(07)</span>
-            <span className="h-px w-8 bg-mist" aria-hidden="true" />
+            <span className="h-[1.5px] w-8 bg-mist" aria-hidden="true" />
             Contact
           </p>
         </Reveal>
@@ -26,7 +26,7 @@ export function Contact() {
             </h2>
           </Reveal>
           <Reveal index={2} className="relative hidden shrink-0 md:block">
-            <div className="relative h-[clamp(260px,26vw,380px)] w-[clamp(200px,20vw,300px)] overflow-hidden rounded-[var(--radius-2xl)] border border-mist bg-fog">
+            <div className="relative h-[clamp(260px,26vw,380px)] w-[clamp(200px,20vw,300px)] overflow-hidden rounded-[var(--radius-2xl)] border-[1.5px] border-mist bg-fog">
               <Image src="/about/portrait-side.webp" alt="" fill sizes="300px" className="object-cover object-top grayscale" />
             </div>
             <RotatingBadge id="contact" text="Available for work ✦ Say hello ✦ " center="↗" className="absolute -bottom-10 -left-12 h-32 w-32 rounded-full bg-paper" />
@@ -43,7 +43,7 @@ export function Contact() {
           </Button>
         </Reveal>
 
-        <div className="mt-20 grid gap-10 border-t border-mist pt-10 md:grid-cols-3">
+        <div className="mt-20 grid gap-10 border-t-[1.5px] border-mist pt-10 md:grid-cols-3">
           <Reveal>
             <p className="font-mono text-mono-label uppercase text-ash">Response time</p>
             <p className="mt-3 text-body text-graphite">Usually within two business days.</p>

@@ -12,7 +12,7 @@ import type { InterestModel } from "@/data/about";
  */
 const INK = "#232322";
 const BONE = "#f2efe8";
-const LIME = "#c6ff3d";
+const ACCENT = "#e9a23b";
 
 type ObjectProps = { hovered: boolean; visible: boolean };
 
@@ -64,7 +64,7 @@ function Controller(props: ObjectProps) {
       ].map(([x, y], i) => (
         <mesh key={i} position={[x, y, 0.24]}>
           <sphereGeometry args={[0.065, 16, 16]} />
-          <meshStandardMaterial color={i === 0 ? LIME : BONE} emissive={i === 0 ? LIME : "#000"} emissiveIntensity={i === 0 ? 0.6 : 0} />
+          <meshStandardMaterial color={i === 0 ? ACCENT : BONE} emissive={i === 0 ? ACCENT : "#000"} emissiveIntensity={i === 0 ? 0.6 : 0} />
         </mesh>
       ))}
       {/* sticks */}
@@ -112,7 +112,7 @@ function Cat(props: ObjectProps) {
           <group key={x} position={[x, 0.12, 0.74]}>
             <mesh>
               <sphereGeometry args={[0.15, 24, 24]} />
-              <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={0.5} />
+              <meshStandardMaterial color={ACCENT} emissive={ACCENT} emissiveIntensity={0.5} />
             </mesh>
             <mesh position={[0, 0, 0.12]} scale={[0.35, 1, 0.4]}>
               <sphereGeometry args={[0.1, 16, 16]} />
@@ -159,7 +159,7 @@ function Helmet(props: ObjectProps) {
       {/* racing stripe */}
       <mesh rotation={[0, 0, Math.PI / 2]}>
         <torusGeometry args={[0.955, 0.035, 12, 64, Math.PI * 0.62]} />
-        <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={0.4} />
+        <meshStandardMaterial color={ACCENT} emissive={ACCENT} emissiveIntensity={0.4} />
       </mesh>
     </group>
   );
@@ -190,13 +190,13 @@ function Globe(props: ObjectProps) {
         return (
           <mesh key={i} position={pos}>
             <sphereGeometry args={[0.06, 16, 16]} />
-            <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={0.8} />
+            <meshStandardMaterial color={ACCENT} emissive={ACCENT} emissiveIntensity={0.8} />
           </mesh>
         );
       })}
       <mesh rotation={[Math.PI / 2.3, 0, 0]}>
         <torusGeometry args={[1.25, 0.012, 8, 96]} />
-        <meshBasicMaterial color={LIME} transparent opacity={0.6} />
+        <meshBasicMaterial color={ACCENT} transparent opacity={0.6} />
       </mesh>
     </group>
   );

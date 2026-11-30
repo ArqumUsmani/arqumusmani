@@ -47,14 +47,14 @@ export function SectionRail() {
                 >
                   {section.label}
                 </span>
-                <span className={cn("block h-px transition-all duration-500", isActive ? "w-8 bg-signal" : "w-4 bg-ash group-hover:w-6")} />
+                <span className={cn("block h-[1.5px] transition-all duration-500", isActive ? "w-8 bg-signal" : "w-4 bg-ash group-hover:w-6")} />
               </a>
             </li>
           );
         })}
       </ul>
       <p className="mt-6 text-right font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
-        <kbd className="rounded border border-mist px-1.5 py-0.5">⌘K</kbd>
+        <kbd className="rounded border-[1.5px] border-mist px-1.5 py-0.5">⌘K</kbd>
       </p>
     </nav>
   );

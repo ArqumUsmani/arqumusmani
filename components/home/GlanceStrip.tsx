@@ -7,11 +7,11 @@ export type GlanceStat = { value: number; suffix?: string; label: string; detail
 /** Five-second read: the numbers a hiring manager scans for first. */
 export function GlanceStrip({ stats }: { stats: GlanceStat[] }) {
   return (
-    <section aria-label="At a glance" className="relative border-y border-mist bg-fog/40">
+    <section aria-label="At a glance" className="relative border-y-[1.5px] border-mist bg-fog/40">
       <Container>
-        <dl className="grid grid-cols-2 divide-mist md:grid-cols-4 md:divide-x">
+        <dl className="grid grid-cols-2 divide-mist md:grid-cols-4 md:divide-x-[1.5px]">
           {stats.map((stat, i) => (
-            <Reveal key={stat.label} index={i} className="border-mist py-8 md:px-8 md:py-10 md:first:pl-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0">
+            <Reveal key={stat.label} index={i} className="border-mist py-8 md:px-8 md:py-10 md:first:pl-0 [&:nth-child(-n+2)]:border-b-[1.5px] md:[&:nth-child(-n+2)]:border-b-0">
               <dt className="sr-only">{stat.label}</dt>
               <dd>
                 <p className="font-display text-display-l leading-none text-ink">

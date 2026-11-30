@@ -34,7 +34,7 @@ export function TrustedBy() {
         {/* Mobile: simple wrapped list. Desktop: the node network. */}
         <ul className="mt-10 flex flex-wrap justify-center gap-2 md:hidden">
           {CLIENTS.map((client) => (
-            <li key={client.name} className="rounded-full border border-mist px-4 py-2 font-display text-body font-medium text-graphite">
+            <li key={client.name} className="rounded-full border-[1.5px] border-mist px-4 py-2 font-display text-body font-medium text-graphite">
               {client.name}
             </li>
           ))}
@@ -49,8 +49,8 @@ export function TrustedBy() {
             </ul>
 
             <div className="relative grid h-40 w-40 place-items-center">
-              <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border border-signal/30 [animation-duration:3s]" />
-              <span aria-hidden="true" className="absolute inset-4 rounded-full border border-mist" />
+              <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border-[1.5px] border-signal/30 [animation-duration:3s]" />
+              <span aria-hidden="true" className="absolute inset-4 rounded-full border-[1.5px] border-mist" />
               <span className="relative grid h-24 w-24 place-items-center rounded-full bg-signal font-display text-display-m font-semibold text-paper">AU</span>
             </div>
 
@@ -69,11 +69,11 @@ export function TrustedBy() {
 function Node({ name, note, side, delay }: { name: string; note: string; side: "left" | "right"; delay: number }) {
   return (
     <li className={`group flex items-center gap-4 ${side === "left" ? "flex-row" : "flex-row-reverse"}`}>
-      <span className="flex items-baseline gap-3 rounded-full border border-mist bg-fog px-5 py-2.5 transition-colors duration-300 group-hover:border-signal">
+      <span className="flex items-baseline gap-3 rounded-full border-[1.5px] border-mist bg-fog px-5 py-2.5 transition-colors duration-300 group-hover:border-signal">
         <span className="font-display text-body-l font-medium text-ink">{name}</span>
         <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ash">{note}</span>
       </span>
-      <span aria-hidden="true" className="relative h-px w-[clamp(40px,8vw,140px)] overflow-hidden bg-mist">
+      <span aria-hidden="true" className="relative h-[1.5px] w-[clamp(40px,8vw,140px)] overflow-hidden bg-mist">
         <span
           className={`absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-signal to-transparent ${side === "left" ? "animate-[pulse-right_2.8s_linear_infinite]" : "animate-[pulse-left_2.8s_linear_infinite]"}`}
           style={{ animationDelay: `${delay * 0.45}s` }}

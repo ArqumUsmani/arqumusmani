@@ -96,12 +96,12 @@ export function Cursor() {
         width: size,
         height: size,
         opacity: hidden ? 0 : 1,
-        backgroundColor: hovering && !label ? "rgba(198,255,61,0)" : "rgba(198,255,61,1)",
+        backgroundColor: hovering && !label ? "rgba(233,162,59,0)" : "rgba(233,162,59,1)",
       }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
     >
       {label && <span>{label}</span>}
-      {hovering && !label && <span className="absolute inset-0 rounded-full border border-signal" />}
+      {hovering && !label && <span className="absolute inset-0 rounded-full border-[1.5px] border-signal" />}
     </motion.div>
   );
 }

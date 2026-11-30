@@ -60,19 +60,19 @@ export function WorkRail({ projects, moreCount }: { projects: ProjectSummary[]; 
         <a
           href="#more-work"
           data-cursor="hover"
-          className="group flex w-[70vw] shrink-0 snap-start flex-col justify-between rounded-[var(--radius-xl)] border border-dashed border-mist p-8 transition-colors hover:border-signal sm:w-[46vw] lg:w-[24vw]"
+          className="group flex w-[70vw] shrink-0 snap-start flex-col justify-between rounded-[var(--radius-xl)] border-[1.5px] border-dashed border-mist p-8 transition-colors hover:border-signal sm:w-[46vw] lg:w-[24vw]"
         >
           <span className="font-mono text-mono-label uppercase text-ash">And more</span>
           <span>
             <span className="block font-display text-display-l leading-none text-ink">+{moreCount}</span>
             <span className="mt-3 block text-body text-graphite">more projects across enterprise, IoT, healthcare and web.</span>
           </span>
-          <span className="grid h-12 w-12 place-items-center rounded-full border border-mist text-ink transition-all group-hover:translate-y-1 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">↓</span>
+          <span className="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-mist text-ink transition-all group-hover:translate-y-1 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">↓</span>
         </a>
       </div>
 
-      <div className="mx-[clamp(1.25rem,5vw,6rem)] mt-8 hidden h-px bg-mist lg:block" aria-hidden="true">
-        <div ref={bar} className="h-px origin-left scale-x-0 bg-signal" />
+      <div className="mx-[clamp(1.25rem,5vw,6rem)] mt-8 hidden h-[1.5px] bg-mist lg:block" aria-hidden="true">
+        <div ref={bar} className="h-[1.5px] origin-left scale-x-0 bg-signal" />
       </div>
     </div>
   );
@@ -85,7 +85,7 @@ function RailCard({ project, index, total }: { project: ProjectSummary; index: n
       data-cursor="View"
       className="group relative flex w-[84vw] shrink-0 snap-start flex-col sm:w-[62vw] lg:w-[44vw] xl:w-[40vw]"
     >
-      <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-mist bg-fog">
+      <div className="relative overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog">
         {project.cover && (
           <Image
             src={project.cover}
@@ -115,7 +115,7 @@ function RailCard({ project, index, total }: { project: ProjectSummary; index: n
             {project.client} <span className="text-mist">/</span> {project.period}
           </p>
         </div>
-        <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-mist text-ink transition-all duration-300 group-hover:rotate-[-45deg] group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
+        <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border-[1.5px] border-mist text-ink transition-all duration-300 group-hover:rotate-[-45deg] group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
           →
         </span>
       </div>
