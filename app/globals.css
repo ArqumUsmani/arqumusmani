@@ -13,8 +13,8 @@
 
 @theme {
   --font-sans: var(--font-inter);
-  --font-display: var(--font-raleway);
-  /* Raleway defaults to old-style figures; years and counts need lining ones. */
+  --font-display: var(--font-jakarta);
+  /* Lining, proportional figures so years and counts sit on the cap line. */
   --font-display--font-feature-settings: "lnum" 1, "pnum" 1;
   --font-mono: var(--font-geist-mono);
 
