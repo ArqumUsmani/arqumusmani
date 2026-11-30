@@ -1,6 +1,7 @@
 import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionHeading } from "@/components/primitives/SectionHeading";
+import { PeacockEye } from "@/components/three/PeacockEye";
 import { CAPABILITIES, CLIENTS } from "@/data/about";
 
 export function Capabilities() {
@@ -12,10 +13,16 @@ export function Capabilities() {
           eyebrow="What I bring"
           title={
             <>
-              One hire. <span className="text-ash">Design</span> and <span className="text-signal">code.</span>
+              One hire. <PeacockEye className="mx-[0.04em] h-[0.95em] align-[-0.18em]" /> <span className="text-ash">Design</span> and{" "}
+              <span className="text-signal">code.</span>
             </>
           }
           lead="I design the product and build the front-end, so what gets designed is what ships."
+          aside={
+            <p className="mt-5 font-mono text-mono-label uppercase text-signal">
+              <span aria-hidden="true">↖</span> Psst: poke the feather.
+            </p>
+          }
         />
 
         <div className="mt-14 grid gap-4 md:mt-16 md:grid-cols-3">
