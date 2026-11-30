@@ -42,7 +42,7 @@ export const TOOLS = [
 ] as const;
 
 /**
- * "Beyond the screen". Each tile shows a 3D object, then flips to a photo.
+ * "Beyond the screen". Each tile shows a 3D render (public/objects/), then flips to a photo.
  * Drop photos at public/interests/<id>.jpg (4:5, ~1200px tall) and set
  * `photo` below — until then the back of the card shows a styled caption.
  */

@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Container } from "@/components/primitives/Container";
 import { Button } from "@/components/primitives/Button";
-import { PeacockEye } from "@/components/three/PeacockEye";
+import { PeacockEye } from "@/components/art/PeacockEye";
 import { Character } from "@/components/home/Character";
 import { TOOLS } from "@/data/about";
 import { SITE_CONFIG, bookingHref } from "@/lib/site-config";
