@@ -5,10 +5,10 @@ import { CAPABILITIES, PROCESS, TOOLS } from "@/data/about";
 
 export function Capabilities() {
   return (
-    <section id="capabilities" className="relative py-24 md:py-36">
+    <section id="capabilities" className="relative border-t-[1.5px] border-mist py-24 md:py-36">
       <Container>
         <SectionHeading
-          index="03"
+          index="02"
           eyebrow="What I bring"
           title={
             <>

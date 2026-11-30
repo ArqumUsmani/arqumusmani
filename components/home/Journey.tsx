@@ -46,7 +46,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
     <section id="journey" className="relative border-t-[1.5px] border-mist py-24 md:py-36">
       <Container>
         <SectionHeading
-          index="04"
+          index="03"
           eyebrow="Career journey"
           title={
             <>
@@ -75,7 +75,18 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   </motion.p>
                 </AnimatePresence>
               </div>
-              <p className="mt-4 font-display text-body-l font-medium text-graphite">{current.org}</p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.35 }}
+                >
+                  <p className="mt-4 max-w-[20ch] font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">{current.chapter}</p>
+                  <p className="mt-2 font-mono text-mono-label uppercase text-ash">{current.org}</p>
+                </motion.div>
+              </AnimatePresence>
               <div className="mt-8 flex gap-1.5" aria-hidden="true">
                 {ENTRIES.map((entry, i) => (
                   <span key={entry.id} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= active ? "bg-signal" : "bg-mist")} />
@@ -113,7 +124,8 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                       <span className="rounded-full bg-signal px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">Current</span>
                     )}
                   </div>
-                  <h3 className="mt-3 font-display text-display-m text-ink">{entry.org}</h3>
+                  <p className="mt-4 font-display text-body-l text-graphite lg:hidden">{entry.chapter}</p>
+                  <h3 className="mt-1 font-display text-display-m text-ink lg:mt-3">{entry.org}</h3>
                   <p className="mt-1 text-body text-graphite">{entry.role}</p>
                   <p className="mt-4 max-w-[60ch] text-body-s text-graphite">{entry.summary}</p>
 
@@ -154,7 +166,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
           </ol>
         </div>
 
-        <NextUp href="#beyond" label="Beyond the screen" />
+        <NextUp href="#work" label="Selected work" />
       </Container>
     </section>
   );
