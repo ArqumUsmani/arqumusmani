@@ -78,7 +78,7 @@ export function Footer() {
         </p>
       </div>
 
-      <Container className="flex items-center justify-between border-t-[1.5px] border-mist py-5">
+      <Container className="flex flex-wrap items-center justify-between gap-3 border-t-[1.5px] border-mist py-5">
         <div className="flex items-center gap-5">
           <p className="font-mono text-mono-label uppercase text-ash">© {year}</p>
           <Link href="/privacy" className="font-mono text-mono-label uppercase text-ash transition-colors hover:text-ink">

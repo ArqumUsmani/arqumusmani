@@ -25,6 +25,8 @@ export type CareerEntry = {
    */
   track: "main" | "parallel";
   kind: "full-time" | "part-time" | "internship" | "freelance";
+  /** Short story-beat headline for the timeline, e.g. "Going deep on healthcare". */
+  chapter: string;
   summary: string;
   clients?: string[];
   products?: string[];
@@ -38,6 +40,7 @@ export type CareerEntry = {
 export const CAREER: CareerEntry[] = [
   {
     id: "internships",
+    chapter: "Learning the craft",
     org: "Jetnetix · Edge On Solutions",
     role: "Design & development intern",
     start: null,
@@ -51,6 +54,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     id: "ingenious",
+    chapter: "Designing for the factory floor",
     org: "Ingenious Digital Systems",
     role: "UI/UX Designer & Front-end Developer",
     start: { year: 2019, month: 3 },
@@ -71,6 +75,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     id: "stella",
+    chapter: "Going deep on healthcare",
     org: "Stella Technology",
     role: "UI/UX Engineer",
     start: { year: 2022, month: 2 },
@@ -92,6 +97,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     id: "cloudfruit",
+    chapter: "Zero to one, as the only designer",
     org: "CloudFruit",
     role: "Product Designer (part-time) — sole designer",
     start: { year: 2024, month: 7 },
@@ -110,6 +116,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     id: "oak-street",
+    chapter: "Making payroll feel simple",
     org: "Oak Street Technologies",
     role: "Product Designer — Enwage",
     start: { year: 2025, month: 10 },
@@ -129,6 +136,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     id: "freelance",
+    chapter: "Always building something on the side",
     org: "Independent",
     role: "Freelance product designer & developer",
     start: { year: 2019 },

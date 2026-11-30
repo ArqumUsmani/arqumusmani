@@ -47,10 +47,13 @@ export default async function HomePage() {
       <GlanceStrip stats={stats} />
       <TrustedBy />
 
+      <Capabilities />
+      <Journey caseTitles={caseTitles} />
+
       <section id="work" className="relative border-t-[1.5px] border-mist pt-24 md:pt-36">
         <Container>
           <SectionHeading
-            index="02"
+            index="04"
             eyebrow="Selected work"
             title={
               <>
@@ -71,12 +74,10 @@ export default async function HomePage() {
               <MoreWork projects={others} />
             </div>
           </div>
-          <NextUp href="#capabilities" label="What I bring" />
+          <NextUp href="#beyond" label="Beyond the screen" />
         </Container>
       </section>
 
-      <Capabilities />
-      <Journey caseTitles={caseTitles} />
       <Recognition />
       <Interests years={EXPERIENCE_YEARS} />
       <WorkWithMe />
