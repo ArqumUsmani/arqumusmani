@@ -1,56 +1,33 @@
+import Link from "next/link";
 import { Container } from "@/components/primitives/Container";
-import { SectionHeading, NextUp } from "@/components/primitives/SectionHeading";
-import { Loader } from "@/components/home/Loader";
+import { SectionHeading } from "@/components/primitives/SectionHeading";
 import { Hero } from "@/components/home/Hero";
-import { GlanceStrip, type GlanceStat } from "@/components/home/GlanceStrip";
-import { TrustedBy } from "@/components/home/TrustedBy";
-import { WorkRail } from "@/components/home/WorkRail";
-import { MoreWork } from "@/components/home/MoreWork";
 import { Capabilities } from "@/components/home/Capabilities";
 import { Journey } from "@/components/home/Journey";
-import { Recognition } from "@/components/home/Recognition";
+import { WorkGrid } from "@/components/home/WorkGrid";
 import { Interests } from "@/components/home/Interests";
-import { WorkWithMe } from "@/components/home/WorkWithMe";
 import { Contact } from "@/components/home/Contact";
-import { SectionRail } from "@/components/home/SectionRail";
 import { CommandMenu } from "@/components/home/CommandMenu";
 import { JsonLd } from "@/components/JsonLd";
 import { personJsonLd } from "@/lib/json-ld";
 import { getAllProjects } from "@/lib/content/projects";
-import { DOMAINS } from "@/lib/content/schema";
 import { EXPERIENCE_YEARS } from "@/lib/site-config";
-import { PROFESSIONAL_START_YEAR } from "@/data/career";
 
 export default async function HomePage() {
   const projects = await getAllProjects();
   const flagships = projects.filter((p) => p.flagship);
-  const others = projects.filter((p) => !p.flagship);
-
-  const fanCards = flagships.map((p) => ({ id: p.id, title: p.title, href: p.href!, cover: p.cover! }));
   const caseTitles = Object.fromEntries(flagships.map((p) => [p.id, p.title]));
-
-  const stats: GlanceStat[] = [
-    { value: EXPERIENCE_YEARS, suffix: "+", label: "Years", detail: `Designing & shipping since ${PROFESSIONAL_START_YEAR}` },
-    { value: projects.length, suffix: "+", label: "Projects", detail: "Web, mobile, kiosks & IoT" },
-    { value: DOMAINS.length, label: "Industries", detail: "Healthcare to heavy industry" },
-    { value: 2, suffix: "-in-1", label: "Design + code", detail: "Figma to production front-end" },
-  ];
 
   return (
     <>
       <JsonLd data={personJsonLd()} />
-      <Loader />
-      <SectionRail />
       <CommandMenu />
 
-      <Hero cards={fanCards} years={EXPERIENCE_YEARS} />
-      <GlanceStrip stats={stats} />
-      <TrustedBy />
-
+      <Hero years={EXPERIENCE_YEARS} />
       <Capabilities />
       <Journey caseTitles={caseTitles} />
 
-      <section id="work" className="relative border-t-[1.5px] border-mist pt-24 md:pt-36">
+      <section id="work" className="relative border-t-[1.5px] border-mist py-24 md:py-32">
         <Container>
           <SectionHeading
             index="04"
@@ -60,27 +37,23 @@ export default async function HomePage() {
                 Complex systems, <span className="text-signal">made simple.</span>
               </>
             }
-            lead="Most of my work is under NDA, so these case studies show the problem, my role and the thinking. I'm happy to walk through the real screens on a call."
+            lead="Most of this work is under NDA. Happy to walk through the real screens on a call."
           />
-        </Container>
-        <div className="mt-14 md:mt-16">
-          <WorkRail projects={flagships} moreCount={others.length} />
-        </div>
-        <Container>
-          <div id="more-work" className="pt-24 md:pt-32">
-            <p className="font-mono text-mono-label uppercase text-ash">More projects</p>
-            <h3 className="mt-4 max-w-[24ch] font-display text-display-m text-ink">Enterprise systems, IoT, healthcare and the web.</h3>
-            <div className="mt-10">
-              <MoreWork projects={others} />
-            </div>
+          <div className="mt-14 md:mt-16">
+            <WorkGrid projects={flagships} />
           </div>
-          <NextUp href="#beyond" label="Beyond the screen" />
+          <div className="mt-14 flex justify-center">
+            <Link
+              href="/work"
+              className="group inline-flex items-center gap-2 rounded-full border-[1.5px] border-mist px-6 py-3 font-mono text-mono-label uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+            >
+              All {projects.length} projects <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
         </Container>
       </section>
 
-      <Recognition />
-      <Interests years={EXPERIENCE_YEARS} />
-      <WorkWithMe />
+      <Interests />
       <Contact />
     </>
   );

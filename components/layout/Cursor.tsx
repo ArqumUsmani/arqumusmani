@@ -96,7 +96,7 @@ export function Cursor() {
         width: size,
         height: size,
         opacity: hidden ? 0 : 1,
-        backgroundColor: hovering && !label ? "rgba(233,162,59,0)" : "rgba(233,162,59,1)",
+        backgroundColor: hovering && !label ? "rgba(11,110,121,0)" : "rgba(11,110,121,1)",
       }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
     >

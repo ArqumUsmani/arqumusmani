@@ -41,7 +41,7 @@ export default function InterestsScene({ slots, active, onReady }: { slots: Scen
           <PerspectiveCamera makeDefault position={[0, 0, 4.2]} fov={40} />
           <ambientLight intensity={0.9} />
           <directionalLight position={[2, 3, 4]} intensity={1.6} />
-          <pointLight position={[-3, -1, 2]} color="#e9a23b" intensity={5} distance={10} />
+          <pointLight position={[-3, -1, 2]} color="#0b6e79" intensity={5} distance={10} />
           <InterestObject model={slot.model} hovered={slot.hovered} visible={slot.visible} />
         </View>
       ))}

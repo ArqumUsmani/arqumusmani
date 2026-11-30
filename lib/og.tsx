@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { getInterTightMedium } from "@/lib/og-font";
 
-const INK = "#0e0e0e";
-const PAPER = "#f2efe8";
-const ASH = "#8a8883";
-const SIGNAL = "#e9a23b";
+const BG = "#f7f6f2";
+const TEXT = "#111111";
+const ASH = "#6b6a65";
+const SIGNAL = "#0b6e79";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -25,7 +25,7 @@ export async function renderOgImage({ eyebrow, title }: OgImageProps) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: INK,
+          backgroundColor: BG,
           padding: "80px",
           fontFamily: font ? "Inter Tight" : "sans-serif",
         }}
@@ -49,7 +49,7 @@ export async function renderOgImage({ eyebrow, title }: OgImageProps) {
               fontSize: "60px",
               lineHeight: 1.1,
               letterSpacing: "-0.03em",
-              color: PAPER,
+              color: TEXT,
               maxWidth: "980px",
             }}
           >

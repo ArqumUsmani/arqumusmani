@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* v2 is dark-only. The `dark` variant is kept as an always-on alias so any
-   stray dark: utility (e.g. ToolGrid's logo invert) still resolves. */
-@custom-variant dark (&:where(html, html *));
+/* Light-only. The `dark` variant is scoped to a .dark class that is never
+   set, so any stray dark: utility stays inert. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Accessibility media queries as Tailwind variants. Translucent chrome
    (nav pill, MetaBar) opts into a solid, blur-free treatment under these. */
@@ -18,21 +18,21 @@
 
   /* Colour — two bases + one accent. Token names are semantic ROLES, kept
      from v1 so every existing page re-themes without edits:
-       paper    = page background (ink black)
-       ink      = primary text (bone)
-       graphite = secondary text   (bone @ ~72%)
-       ash      = tertiary / meta  (bone @ ~55%)
-       mist     = hairlines        (bone @ ~14%)
-       fog      = raised surfaces  (bone @ ~5%)
-       signal   = the one accent. Text ON signal is always `paper`.
-     Contrast on #0e0e0e: ink 16.9:1, graphite 9.3:1, ash 5.3:1, signal (saffron) 8.9:1; paper on signal 8.9:1. */
-  --color-paper: #0e0e0e;
-  --color-ink: #f2efe8;
-  --color-graphite: #b3b1ab;
-  --color-ash: #8a8883;
-  --color-mist: #2c2c2a;
-  --color-fog: #161615;
-  --color-signal: #e9a23b;
+       paper    = page background (warm off-white)
+       ink      = primary text (near black)
+       graphite = secondary text
+       ash      = tertiary / meta
+       mist     = hairlines
+       fog      = raised surfaces (cards, chips): white on the off-white page
+       signal   = the one accent, peacock. Text ON signal is always `paper`.
+     Contrast on #f7f6f2: ink 17.5:1, graphite 9:1, ash 5:1, signal 5.5:1; paper on signal 5.5:1. */
+  --color-paper: #f7f6f2;
+  --color-ink: #111111;
+  --color-graphite: #45443f;
+  --color-ash: #6b6a65;
+  --color-mist: #dddbd4;
+  --color-fog: #ffffff;
+  --color-signal: #0b6e79;
 
   /* Type scale — fluid display steps + fixed body/mono steps */
   /* Bounded by both width and height so the whole hero fits one screen. */
@@ -41,12 +41,12 @@
   --text-display-2xl--letter-spacing: -0.055em;
   --text-display-2xl--font-weight: 600;
 
-  --text-display-xl: clamp(3.25rem, 10vw, 9.5rem);
+  --text-display-xl: clamp(3rem, 7.5vw, 7rem);
   --text-display-xl--line-height: 0.92;
   --text-display-xl--letter-spacing: -0.045em;
   --text-display-xl--font-weight: 500;
 
-  --text-display-l: clamp(2.5rem, 6.5vw, 7rem);
+  --text-display-l: clamp(2.25rem, 4.6vw, 4.5rem);
   --text-display-l--line-height: 1;
   --text-display-l--letter-spacing: -0.035em;
   --text-display-l--font-weight: 500;
@@ -107,7 +107,7 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background-color: var(--color-paper);
   }
 
@@ -221,15 +221,15 @@ html.has-custom-cursor * {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
 
 /* Faint dot grid used behind the hero and the "trusted by" network. */
 .bg-dots {
-  background-image: radial-gradient(circle at 1px 1px, rgb(242 239 232 / 0.09) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgb(17 17 17 / 0.07) 1px, transparent 0);
   background-size: 28px 28px;
 }
 
