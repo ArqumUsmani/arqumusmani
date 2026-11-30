@@ -1,27 +1,42 @@
 import { z } from "zod";
 
-export const DOMAINS = ["Healthcare", "AI", "SaaS", "E-commerce"] as const;
+export const DOMAINS = ["Healthcare", "Industrial & IoT", "Enterprise", "AI & SaaS", "Consumer & Web"] as const;
+export type Domain = (typeof DOMAINS)[number];
 
 export const outcomeSchema = z.object({
   value: z.string(),
   label: z.string(),
 });
 
+/**
+ * Flagship case studies (content/work/*.mdx). Most of this work is under
+ * NDA: `nda: true` renders the confidentiality notice and swaps the
+ * "view live" CTA for "walkthrough on a call".
+ */
 export const workFrontmatterSchema = z.object({
   slug: z.string().min(1),
   title: z.string().min(1),
+  /** One-line card title, e.g. "Fuel-station automation". */
+  short: z.string().min(1),
   thesis: z.string().min(1),
   client: z.string().min(1),
-  confidential: z.boolean(),
+  /** Employer / engagement the work was done through. */
+  via: z.string().min(1),
+  nda: z.boolean(),
   role: z.string().min(1),
-  team: z.string().min(1),
+  team: z.string().optional(),
   timeline: z.string().min(1),
   platform: z.string().min(1),
   domain: z.enum(DOMAINS),
   year: z.number().int(),
+  stack: z.array(z.string()).default([]),
   cover: z.string().min(1),
   gallery: z.array(z.string()).default([]),
-  outcomes: z.array(outcomeSchema).min(1),
+  /** Confirmed, quantified outcomes only. Empty is fine. */
+  outcomes: z.array(outcomeSchema).default([]),
+  /** Qualitative outcomes — what changed, stated plainly. */
+  impact: z.array(z.string()).min(1),
+  liveUrl: z.string().url().optional(),
   featured: z.boolean(),
   order: z.number().int(),
 });

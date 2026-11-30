@@ -1,53 +1,85 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/primitives/Container";
-import { Section } from "@/components/primitives/Section";
 import { Reveal } from "@/components/primitives/Reveal";
-import { MonoLabel } from "@/components/primitives/MonoLabel";
-import { WorkIndex } from "@/components/work/WorkIndex";
-import { getAllWork } from "@/lib/content/work";
-import { preventOrphans } from "@/lib/typography";
+import { MoreWork } from "@/components/home/MoreWork";
+import { getAllProjects } from "@/lib/content/projects";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies in healthcare, AI, and SaaS product design, by Arqum Usmani, Lead Product Designer and UI/UX Engineer.",
+    "Case studies and projects by Arqum Usmani across healthcare, industrial IoT, enterprise HCM and AI — designed and built.",
   alternates: {
     canonical: "/work",
   },
 };
 
 export default async function WorkPage() {
-  const work = await getAllWork();
-
-  const items = work.map((entry) => ({
-    slug: entry.frontmatter.slug,
-    title: entry.frontmatter.title,
-    domain: entry.frontmatter.domain,
-    year: entry.frontmatter.year,
-    cover: entry.frontmatter.cover,
-    outcomeValue: entry.frontmatter.outcomes[0].value,
-    outcomeLabel: entry.frontmatter.outcomes[0].label,
-    thesis: entry.frontmatter.thesis,
-  }));
+  const projects = await getAllProjects();
+  const flagships = projects.filter((p) => p.flagship);
+  const others = projects.filter((p) => !p.flagship);
 
   return (
-    <Section className="pt-16 md:pt-24">
+    <section className="pb-24 pt-32 md:pb-36 md:pt-44">
       <Container>
         <Reveal inView={false}>
-          <MonoLabel as="p" className="mb-6">
-            Work
-          </MonoLabel>
-          <h1 className="max-w-[16ch] text-display-xl text-ink">{preventOrphans("Selected case studies.")}</h1>
-          <p className="mt-8 max-w-[55ch] text-body-l text-graphite">
-            Four projects across healthcare, AI, and SaaS. Each one written as an argument, not a
-            gallery: the problem, the constraints, and what I&rsquo;d change.
+          <p className="mb-6 font-mono text-mono-label uppercase text-ash">Work · {projects.length} projects</p>
+          <h1 className="max-w-[16ch] font-display text-display-xl text-ink">
+            Complex systems, <span className="text-signal">made simple.</span>
+          </h1>
+          <p className="mt-8 max-w-[58ch] text-body-l text-graphite">
+            Most of this work is under NDA, so the case studies cover the problem, my role and the thinking, with visuals redrawn. I&rsquo;m
+            happy to walk through the real screens on a call.
           </p>
         </Reveal>
 
-        <div className="mt-16 md:mt-24">
-          <WorkIndex items={items} />
+        <ul className="mt-16 grid gap-x-6 gap-y-14 md:mt-24 md:grid-cols-2">
+          {flagships.map((project, i) => (
+            <li key={project.id}>
+              <Reveal index={i % 2}>
+                <Link href={project.href!} data-cursor="View" className="group block">
+                  <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-mist bg-fog">
+                    {project.cover && (
+                      <Image
+                        src={project.cover}
+                        alt=""
+                        width={1600}
+                        height={1000}
+                        unoptimized
+                        className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-[1.2s] ease-signature group-hover:scale-[1.04]"
+                      />
+                    )}
+                    <span className="absolute left-4 top-4 rounded-full bg-paper/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
+                      {project.domain}
+                    </span>
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-6">
+                    <div>
+                      <h2 className="font-display text-display-m text-ink transition-colors group-hover:text-signal">{project.title}</h2>
+                      <p className="mt-2 font-mono text-mono-label uppercase text-ash">
+                        {project.client} / {project.period} {project.nda && "/ NDA"}
+                      </p>
+                    </div>
+                    <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-mist transition-all duration-300 group-hover:-rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
+                      →
+                    </span>
+                  </div>
+                  <p className="mt-3 max-w-[60ch] text-body-s text-graphite">{project.summary}</p>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-28 md:mt-36">
+          <p className="font-mono text-mono-label uppercase text-ash">More projects</p>
+          <h2 className="mt-4 max-w-[24ch] font-display text-display-m text-ink">Enterprise systems, IoT, healthcare and the web.</h2>
+          <div className="mt-10">
+            <MoreWork projects={others} />
+          </div>
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

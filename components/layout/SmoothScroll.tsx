@@ -22,6 +22,24 @@ export function SmoothScroll() {
       wheelMultiplier: 1,
     });
 
+    // Same-page #anchor links (nav, section rail, "Next" teasers) glide via
+    // Lenis instead of jumping. Captured before Next's <Link> handler so the
+    // browser's instant jump never happens; the URL hash is still updated.
+    function onAnchorClick(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href*='#']");
+      if (!link) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      lenis.scrollTo(target, { offset: url.hash === "#top" ? 0 : -88, duration: 1.2 });
+      history.replaceState(null, "", url.hash);
+    }
+    document.addEventListener("click", onAnchorClick, true);
+
     lenis.on("scroll", ScrollTrigger.update);
 
     let frameId: number;
@@ -51,6 +69,7 @@ export function SmoothScroll() {
     resizeObserver.observe(document.body);
 
     return () => {
+      document.removeEventListener("click", onAnchorClick, true);
       resizeObserver.disconnect();
       cancelAnimationFrame(frameId);
       lenis.destroy();

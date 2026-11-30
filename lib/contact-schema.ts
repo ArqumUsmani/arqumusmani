@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const ENGAGEMENT_TYPES = ["Full-time", "Contract", "Advisory"] as const;
+export const ENGAGEMENT_TYPES = ["Full-time role", "Contract", "Freelance project"] as const;
 
 export const contactSchema = z.object({
   name: z.string().min(2, "Enter your name."),

@@ -53,7 +53,7 @@ const COLLECTED: Row[] = [
 
 export default function PrivacyPage() {
   return (
-    <Section className="pt-16 md:pt-24">
+    <Section className="pt-32 md:pt-44">
       <Container>
         <Reveal inView={false}>
           <MonoLabel as="p" className="mb-6">

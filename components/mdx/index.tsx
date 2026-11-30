@@ -26,7 +26,7 @@ export const proseComponents: MDXComponents = {
     <ol className="mt-6 max-w-[68ch] list-none space-y-3" {...props} />
   ),
   li: (props) => (
-    <li className="flex gap-3 text-body text-graphite before:mt-[0.7em] before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-signal" {...props} />
+    <li className="relative pl-5 text-body text-graphite before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-signal" {...props} />
   ),
   a: (props) => (
     <a

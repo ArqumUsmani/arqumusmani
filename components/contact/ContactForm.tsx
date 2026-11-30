@@ -62,7 +62,7 @@ export function ContactForm() {
           {...register("name")}
         />
         {errors.name && (
-          <p id="name-error" className="mt-2 text-body-s text-signal">
+          <p id="name-error" className="mt-2 text-body-s text-[#ff7a66]">
             {errors.name.message}
           </p>
         )}
@@ -84,7 +84,7 @@ export function ContactForm() {
           {...register("email")}
         />
         {errors.email && (
-          <p id="email-error" className="mt-2 text-body-s text-signal">
+          <p id="email-error" className="mt-2 text-body-s text-[#ff7a66]">
             {errors.email.message}
           </p>
         )}
@@ -99,8 +99,8 @@ export function ContactForm() {
             <label
               key={type}
               className={cn(
-                "cursor-pointer border px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-150",
-                "border-mist text-graphite has-[:checked]:border-ink has-[:checked]:text-ink",
+                "cursor-pointer rounded-full border px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-150",
+                "border-mist text-graphite has-[:checked]:border-signal has-[:checked]:bg-signal has-[:checked]:text-paper",
                 // The real <input> is sr-only, so the global :focus-visible
                 // ring lands on a clipped 1px box. Mirror it onto the label.
                 "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal",
@@ -112,7 +112,7 @@ export function ContactForm() {
           ))}
         </div>
         {errors.type && (
-          <p className="mt-2 text-body-s text-signal">{errors.type.message}</p>
+          <p className="mt-2 text-body-s text-[#ff7a66]">{errors.type.message}</p>
         )}
       </div>
 
@@ -131,7 +131,7 @@ export function ContactForm() {
           {...register("message")}
         />
         {errors.message && (
-          <p id="message-error" className="mt-2 text-body-s text-signal">
+          <p id="message-error" className="mt-2 text-body-s text-[#ff7a66]">
             {errors.message.message}
           </p>
         )}
@@ -141,7 +141,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center rounded-full justify-center bg-ink px-6 py-4 font-mono text-mono-label uppercase text-paper transition-colors duration-150 hover:bg-graphite disabled:opacity-50"
+          className="inline-flex items-center rounded-full justify-center bg-signal px-7 py-4 font-mono text-mono-label uppercase text-paper transition-colors duration-150 hover:bg-ink disabled:opacity-50"
         >
           {isSubmitting ? "Sending…" : "Send message"}
         </button>

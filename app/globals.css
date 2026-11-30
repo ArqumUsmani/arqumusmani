@@ -1,46 +1,53 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: .dark on <html>, set by an inline no-flash script
-   (see app/layout.tsx) reading the `theme` cookie, falling back to system
-   preference. Toggled via components/layout/ThemeToggle.tsx. */
-@custom-variant dark (&:where(.dark, .dark *));
+/* v2 is dark-only. The `dark` variant is kept as an always-on alias so any
+   stray dark: utility (e.g. ToolGrid's logo invert) still resolves. */
+@custom-variant dark (&:where(html, html *));
 
-/* Accessibility media queries as Tailwind variants, same mechanism as `dark`
-   above. Translucent chrome (Header pill, MetaBar) opts into a solid,
-   blur-free treatment under these — see Apple's reduced-transparency /
-   increased-contrast guidance. */
+/* Accessibility media queries as Tailwind variants. Translucent chrome
+   (nav pill, MetaBar) opts into a solid, blur-free treatment under these. */
 @custom-variant reduce-transparency (@media (prefers-reduced-transparency: reduce));
 @custom-variant more-contrast (@media (prefers-contrast: more));
+/* Fine pointer + hover: desktop-only flourishes (custom cursor, magnetic). */
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
 
 @theme {
-  /* Body/UI default. Display headings opt into --font-display explicitly
-     (font-display utility) — this is not a blanket site-wide swap yet,
-     since most sections still get restyled phase by phase. */
   --font-sans: var(--font-inter);
   --font-display: var(--font-general-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
 
-  /* Colour — near-monochrome, Signal Ochre used on <2% of any viewport */
-  --color-paper: #fafaf8;
-  --color-ink: #0b0b0b;
-  --color-graphite: #3d3d3b;
-  --color-ash: #6e6e6a;
-  --color-mist: #c9c9c4;
-  --color-fog: #efefec;
-  --color-signal: #b4531f;
+  /* Colour — two bases + one accent. Token names are semantic ROLES, kept
+     from v1 so every existing page re-themes without edits:
+       paper    = page background (ink black)
+       ink      = primary text (bone)
+       graphite = secondary text   (bone @ ~72%)
+       ash      = tertiary / meta  (bone @ ~55%)
+       mist     = hairlines        (bone @ ~14%)
+       fog      = raised surfaces  (bone @ ~5%)
+       signal   = the one accent. Text ON signal is always `paper`.
+     Contrast on #0e0e0e: ink 16.9:1, graphite 9.3:1, ash 5.3:1, signal 15.6:1. */
+  --color-paper: #0e0e0e;
+  --color-ink: #f2efe8;
+  --color-graphite: #b3b1ab;
+  --color-ash: #8a8883;
+  --color-mist: #2c2c2a;
+  --color-fog: #161615;
+  --color-signal: #c6ff3d;
 
   /* Type scale — fluid display steps + fixed body/mono steps */
-  --text-display-xl: clamp(3.5rem, 11vw, 10rem);
+  /* Bounded by both width and height so the whole hero fits one screen. */
+  --text-display-2xl: clamp(3.75rem, min(19vw, 23vh), 15rem);
+  --text-display-2xl--line-height: 0.82;
+  --text-display-2xl--letter-spacing: -0.055em;
+  --text-display-2xl--font-weight: 600;
+
+  --text-display-xl: clamp(3.25rem, 10vw, 9.5rem);
   --text-display-xl--line-height: 0.92;
   --text-display-xl--letter-spacing: -0.045em;
   --text-display-xl--font-weight: 500;
 
-  /* Fluid, like display-xl/m — a fixed 8rem overflowed long case-study
-     titles (which are full sentences) on phones; the site body has no
-     horizontal-scroll guard to catch that. */
-  --text-display-l: clamp(2.75rem, 7vw, 8rem);
-  --text-display-l--line-height: 1.05;
+  --text-display-l: clamp(2.5rem, 6.5vw, 7rem);
+  --text-display-l--line-height: 1;
   --text-display-l--letter-spacing: -0.035em;
   --text-display-l--font-weight: 500;
 
@@ -66,44 +73,25 @@
   --text-mono-label--letter-spacing: 0.08em;
   --text-mono-label--font-weight: 500;
 
-  /* Radius — 2px ceiling everywhere except rounded-full (status dot only) */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 2px;
-  --radius-4xl: 2px;
+  /* Radius — soft but restrained: 12 for chips/small cards, 24 for
+     panels, pill via rounded-full. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-3xl: 40px;
 
-  /* Container / grid */
   --container-page: 1440px;
 
-  /* Motion — one curve for entrances, everywhere. Overriding Tailwind's
-     default timing function means every unqualified transition-* utility
-     (transition-colors duration-300, etc.) resolves to the signature curve
-     automatically, instead of silently falling back to Tailwind's
-     cubic-bezier(0.4,0,0.2,1). Mirrored in lib/motion.ts as EASE_ENTER for
-     JS-driven animation (Motion, GSAP) — change both if you change either. */
+  /* Motion — one entrance curve everywhere. Mirrored in lib/motion.ts. */
   --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --default-transition-timing-function: var(--ease-signature);
-}
 
-/* Dark mode: every role inverts onto the same tokens so existing
-   bg-paper / text-graphite / border-mist usage flips automatically.
-   Contrast checked against paper (#0a0a0a): ink 17.7:1, graphite 9.9:1,
-   ash 5.7:1, signal 6.0:1 — all pass AA for text at their used sizes.
-   mist/fog are decorative (borders, fills) and intentionally match the
-   light theme's subtle ~1.1–1.7:1 ratios, not text-contrast targets. */
-.dark {
-  --color-paper: #0a0a0a;
-  --color-ink: #f2f2ef;
-  --color-graphite: #b8b8b3;
-  --color-ash: #8a8a85;
-  --color-mist: #3a3a37;
-  --color-fog: #161614;
-  --color-signal: #d9722f;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
 }
 
 @layer base {
@@ -111,10 +99,7 @@
     border-color: var(--color-mist);
   }
 
-  /* Optical margin alignment: at display size, rounded/side-bearing-heavy
-     glyphs (O, C, S, W…) read as sitting slightly right of a container's
-     true edge next to flush stems (I, H, L). A small universal pull left
-     re-aligns the perceived edge without needing per-glyph correction. */
+  .text-display-2xl,
   .text-display-xl,
   .text-display-l,
   .text-display-m {
@@ -122,11 +107,8 @@
   }
 
   html {
-    color-scheme: light;
-  }
-
-  html.dark {
     color-scheme: dark;
+    background-color: var(--color-paper);
   }
 
   body {
@@ -134,31 +116,35 @@
     color: var(--color-ink);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 2px;
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-paper);
   }
 
-  /* Press feedback: respond on pointer-down, not release. :active fires on
-     pointerdown for both mouse and touch. Kept deliberately instant — the
-     press itself needs no easing; only the release settles back, via the
-     element's own transition-* utility where it has one. Buttons take a
-     scale; links only dim (scaling a word mid-sentence in prose reads wrong). */
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Anchor jumps land below the floating nav. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
   button:not(:disabled):active {
     transform: scale(0.97);
   }
 
   a[href]:active {
-    opacity: 0.6;
+    opacity: 0.7;
   }
 
   @media (prefers-reduced-motion: reduce) {
     button:not(:disabled):active {
       transform: none;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -170,9 +156,14 @@
   }
 }
 
-/* Page transition (app/template.tsx) — 200ms fade out, 400ms fade in + 12px
-   rise. Transform + opacity only, so there is nothing to reflow: no layout
-   shift. Unsupported browsers (no View Transitions API) just swap instantly. */
+/* Hide the native cursor only when the custom one is mounted (desktop,
+   motion allowed) — see components/home/Cursor.tsx. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Page transition (app/template.tsx). */
 ::view-transition-old(.page-exit) {
   animation: 200ms var(--ease-exit) both page-exit;
 }
@@ -207,12 +198,7 @@
   }
 }
 
-/* Marquee (components/home/Marquee.tsx): a seamless loop needs the track
-   doubled — content can't fractionally wrap, so translating by exactly
-   -50% across two identical copies hides the seam. Speed is fixed, not
-   scroll-driven. Reduced motion is already handled by the blanket
-   animation-duration override in @layer base above; nothing extra needed
-   here. */
+/* Seamless marquee: track holds two identical copies, translate -50%. */
 @keyframes marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -222,17 +208,8 @@
   }
 }
 
-/* Grain texture (redesign): a tiled feTurbulence SVG data URI, not an image
-   asset — zero network requests, zero JS. Static (no animated seed) since a
-   flickering-per-frame grain is a distinct, heavier decision than a static
-   "premium print" texture; this is the latter. Apply via .bg-grain on any
-   dark/hero section that wants it — opacity lives on the ::before pseudo so
-   the element's own background-color still shows through underneath.
-   Deliberately does NOT auto-lift children above the grain layer (an
-   earlier version used a `.bg-grain > *` rule for that, which fought
-   Tailwind's `absolute`/`z-*` utilities on equal specificity, whichever
-   came later in the stylesheet). Give real content its own `relative z-10`
-   (or higher) instead. */
+/* Static film grain — data-URI SVG, zero requests. Give real content its
+   own `relative z-10`; the grain sits on ::before at z-0. */
 .bg-grain {
   position: relative;
   isolation: isolate;
@@ -244,8 +221,54 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.06;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
+}
+
+/* Faint dot grid used behind the hero and the "trusted by" network. */
+.bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgb(242 239 232 / 0.09) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Hairline card: 1px bone/12 border on a fog surface. */
+.card-hairline {
+  background-color: var(--color-fog);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-xl);
+}
+
+/* 3D flip (interest tiles). */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Text stroke for outlined display words. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ash);
+}
+
+/* Signal pulses travelling along the "trusted by" connector lines. */
+@keyframes pulse-right {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+@keyframes pulse-left {
+  from {
+    transform: translateX(160px);
+  }
+  to {
+    transform: translateX(-40px);
+  }
 }

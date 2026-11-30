@@ -1,99 +1,60 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/primitives/Container";
-import { Section } from "@/components/primitives/Section";
 import { Reveal } from "@/components/primitives/Reveal";
-import { MonoLabel } from "@/components/primitives/MonoLabel";
-import { Rule } from "@/components/primitives/Rule";
-import { AvailabilityPill } from "@/components/layout/AvailabilityPill";
+import { Button } from "@/components/primitives/Button";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { preventOrphans } from "@/lib/typography";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { ENGAGEMENTS } from "@/data/about";
+import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Get in touch with Arqum Usmani for full-time, contract, or advisory design and engineering work.",
+  description: "Get in touch with Arqum Usmani about a remote senior/lead product design role, a contract, or a design + build project.",
   alternates: {
     canonical: "/contact",
   },
 };
 
-const ENGAGEMENT_TYPES = [
-  { label: "Full-time", body: "Lead or principal product design roles, ideally with a build component." },
-  { label: "Contract", body: "Fixed-scope case studies, design systems, or a specific product problem." },
-  { label: "Advisory", body: "Design review, hiring input, or a second opinion on an in-flight product." },
-];
-
-const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: SITE_CONFIG.social.linkedin },
-  { label: "Behance", href: SITE_CONFIG.social.behance },
-].filter((link) => link.href);
-
 export default function ContactPage() {
   return (
-    <Section className="pt-16 md:pt-24">
+    <section className="pb-24 pt-32 md:pb-36 md:pt-44">
       <Container>
         <Reveal inView={false}>
-          <MonoLabel as="p" className="mb-6">
-            Contact
-          </MonoLabel>
-          <h1 className="max-w-[14ch] text-display-xl text-ink">{preventOrphans("Let's talk.")}</h1>
-        </Reveal>
-        <Reveal inView={false} index={1} className="mt-8 flex flex-wrap items-center gap-6">
-          {/* <AvailabilityPill /> */}
-          <p className="text-body-s text-ash">Typical response time: 2 business days</p>
+          <p className="mb-6 font-mono text-mono-label uppercase text-ash">Contact</p>
+          <h1 className="max-w-[14ch] font-display text-display-xl text-ink">
+            Tell me what you&rsquo;re <span className="text-signal">building.</span>
+          </h1>
+          <p className="mt-6 max-w-[52ch] text-body-l text-graphite">
+            A short brief is plenty. I reply within two business days. In a hurry? Book a call instead.
+          </p>
+          <div className="mt-8">
+            <Button href={bookingHref()} event="cta_book_call" icon="arrow-up-right">
+              Book a 20-min call
+            </Button>
+          </div>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-16 md:mt-24 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
+        <div className="mt-16 grid grid-cols-1 gap-16 md:mt-24 md:grid-cols-12 md:gap-10">
+          <div className="space-y-10 md:col-span-5">
             <Reveal inView={false}>
-              <MonoLabel as="p" className="mb-6">
-                Engagement types
-              </MonoLabel>
-              <ul className="space-y-8">
-                {ENGAGEMENT_TYPES.map((item) => (
-                  <li key={item.label}>
-                    <p className="text-body-l text-ink">{item.label}</p>
-                    <p className="mt-2 max-w-[42ch] text-body-s text-graphite">{item.body}</p>
+              <p className="mb-6 font-mono text-mono-label uppercase text-ash">Ways to work together</p>
+              <ul className="space-y-6">
+                {ENGAGEMENTS.map((item) => (
+                  <li key={item.id} className="border-l border-mist pl-5">
+                    <p className="font-display text-body-l font-medium text-ink">{item.title}</p>
+                    <p className="mt-1 max-w-[44ch] text-body-s text-graphite">{item.body}</p>
                   </li>
                 ))}
               </ul>
             </Reveal>
 
-            <Rule className="my-10" />
-
-            <Reveal index={1}>
-              <MonoLabel as="p" className="mb-4">
-                Direct
-              </MonoLabel>
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="text-body-l text-ink underline decoration-mist decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-signal"
-              >
+            <Reveal index={1} className="border-t border-mist pt-10">
+              <p className="mb-4 font-mono text-mono-label uppercase text-ash">Direct</p>
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-body-l text-ink underline decoration-mist underline-offset-4 transition-colors hover:decoration-signal">
                 {SITE_CONFIG.email}
               </a>
-              <div className="mt-3">
-                <a
-                  href={`https://wa.me/${SITE_CONFIG.whatsapp.replace("+", "")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-body-l text-ink underline decoration-mist decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-signal"
-                >
-                  WhatsApp: {SITE_CONFIG.whatsapp}
-                </a>
-              </div>
-              <p className="mt-6 max-w-[42ch] text-body-s text-graphite">
-                Want to get connected? Let&rsquo;s talk over coffee, virtual or otherwise.
-              </p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                 {SOCIAL_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-mono-label uppercase text-graphite transition-colors duration-150 hover:text-ink"
-                  >
+                  <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="font-mono text-mono-label uppercase text-graphite transition-colors hover:text-ink">
                     {link.label}
                   </a>
                 ))}
@@ -102,12 +63,12 @@ export default function ContactPage() {
           </div>
 
           <div className="md:col-span-7">
-            <Reveal index={2}>
+            <Reveal index={2} className="card-hairline p-6 md:p-10">
               <ContactForm />
             </Reveal>
           </div>
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

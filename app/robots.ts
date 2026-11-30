@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // Unlaunched blog: keep crawlers out even if a URL leaks.
+      disallow: SITE_CONFIG.features.blog ? [] : ["/blog"],
     },
     sitemap: `${SITE_CONFIG.url}/sitemap.xml`,
   };

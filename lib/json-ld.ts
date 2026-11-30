@@ -10,10 +10,10 @@ export function personJsonLd() {
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     email: `mailto:${SITE_CONFIG.email}`,
-    jobTitle: "Lead Product Designer & UI/UX Engineer",
+    jobTitle: `Senior ${SITE_CONFIG.role}`,
     description: SITE_CONFIG.description,
-    image: `${SITE_CONFIG.url}/about/Side.png`,
-    knowsAbout: ["Product Design", "UI/UX Engineering", "Healthcare Software", "AI Products", "SaaS"],
+    image: `${SITE_CONFIG.url}/about/portrait.webp`,
+    knowsAbout: ["Product Design", "UX Design", "UI Engineering", "Design Systems", "Healthcare Software", "Industrial IoT", "Enterprise SaaS"],
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -32,6 +32,6 @@ export function creativeWorkJsonLd(frontmatter: WorkFrontmatter) {
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
     },
-    keywords: frontmatter.domain,
+    keywords: [frontmatter.domain, ...frontmatter.stack].join(", "),
   };
 }
