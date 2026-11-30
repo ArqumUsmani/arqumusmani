@@ -1,7 +1,7 @@
 import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionHeading } from "@/components/primitives/SectionHeading";
-import { PeacockEye } from "@/components/three/PeacockEye";
+import { PeacockEye } from "@/components/art/PeacockEye";
 import { CAPABILITIES, CLIENTS } from "@/data/about";
 
 export function Capabilities() {

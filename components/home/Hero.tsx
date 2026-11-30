@@ -1,19 +1,18 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Container } from "@/components/primitives/Container";
 import { Button } from "@/components/primitives/Button";
-import { PeacockEye } from "@/components/three/PeacockEye";
+import { PeacockEye } from "@/components/art/PeacockEye";
+import { Character } from "@/components/home/Character";
 import { TOOLS } from "@/data/about";
 import { SITE_CONFIG, bookingHref } from "@/lib/site-config";
 
 /**
- * Centred portrait hero: role on the left, intro on the right, the figure in
- * the middle and the name set across its faded base. The figure is
- * public/about/hero-figure.webp — regenerate it with
- * `node scripts/make-hero-figure.mjs <cut-out.png>` to swap in the 3D character.
+ * Centred character hero: role on the left, intro on the right, the
+ * interactive 3D character in the middle (see Character.tsx) and the name set
+ * across its faded base.
  */
 export function Hero({ years }: { years: number }) {
   return (
@@ -49,7 +48,7 @@ export function Hero({ years }: { years: number }) {
           {/* Name: overlaps the faded base of the figure, full width on desktop */}
           <div
             aria-hidden="true"
-            className="hero-in relative z-10 order-2 -mt-[0.62em] text-[clamp(2.5rem,9.5vw,9rem)] lg:order-4 lg:col-span-3 lg:-mt-[0.95em]"
+            className="hero-in relative z-10 order-2 -mt-[2.4em] text-[clamp(2.5rem,9.5vw,9rem)] lg:order-4 lg:col-span-3 lg:-mt-[0.95em]"
             style={{ animationDelay: "0.15s" }}
           >
             <p className="flex items-baseline justify-center whitespace-nowrap font-display font-bold leading-none tracking-[-0.04em] text-ink">
@@ -99,7 +98,7 @@ export function Hero({ years }: { years: number }) {
   );
 }
 
-/** The portrait, tilting gently toward the cursor. */
+/** The character, tilting gently toward the cursor. */
 function HeroFigure() {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -125,7 +124,6 @@ function HeroFigure() {
         py.set(0);
       }}
     >
-      {/* Peacock glow + ring behind the figure */}
       {/* Soft peacock glow: a radial gradient, cheaper than a large blur filter. */}
       <div
         aria-hidden="true"
@@ -138,33 +136,26 @@ function HeroFigure() {
       />
 
       <motion.div
-        style={reduceMotion ? undefined : { rotateX, rotateY }}
-        className="hero-in relative mx-auto w-[78%] [transform-style:preserve-3d]"
+        // Always bound (the pointer handler stays idle under reduced motion), so
+        // the server and client render the same style on hydration.
+        style={{ rotateX, rotateY }}
+        className="hero-in relative mx-auto w-[74%] translate-x-[4%] [transform-style:preserve-3d]"
       >
         {/* The fade mask sits on this padded wrapper, not on the image: a masked
             element inside a 3D-transformed layer can leave its edge row unmasked,
             which showed as a thin line. The padding keeps that edge empty. */}
         <motion.div
           className="pb-4"
-          animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+          animate={{ y: reduceMotion ? 0 : [0, -8, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           style={{
-            maskImage: "linear-gradient(to bottom, black 48%, transparent 77%), linear-gradient(to right, transparent, black 14%, black 86%, transparent)",
-            maskComposite: "intersect",
+            // Fade out below the waist; no side fade, so the waving hand stays whole.
+            maskImage: "linear-gradient(to bottom, black 68%, transparent 88%)",
             maskRepeat: "no-repeat",
             maskSize: "100% 100%",
           }}
         >
-          <Image
-            src="/about/hero-figure.webp"
-            alt="Arqum Usmani"
-            width={1041}
-            height={1400}
-            priority
-            sizes="(min-width: 1024px) 420px, 78vw"
-            className="h-auto w-full select-none"
-            draggable={false}
-          />
+          <Character />
         </motion.div>
       </motion.div>
     </div>

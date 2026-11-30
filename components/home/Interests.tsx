@@ -1,58 +1,25 @@
 "use client";
 
-import { createRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { useState } from "react";
 import Image from "next/image";
 import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionHeading } from "@/components/primitives/SectionHeading";
-import { canUseWebGL, whenIdle } from "@/components/three/capability";
-import { SceneBoundary } from "@/components/three/SceneBoundary";
-import type { SceneSlot } from "@/components/three/InterestsScene";
+import { InterestArt } from "@/components/art/InterestArt";
 import { INTERESTS } from "@/data/about";
 import { cn } from "@/lib/cn";
 
-const InterestsScene = dynamic(() => import("@/components/three/InterestsScene"), { ssr: false });
-
 /**
- * "Beyond the screen": a 3D object per interest (WebGL on capable devices,
- * an SVG glyph otherwise). Click / tap / Enter flips the tile to the photo.
+ * "Beyond the screen": a 3D render per interest that floats, tilts toward the
+ * pointer and plays a flourish on hover. Click / tap / Enter flips the tile
+ * to the photo.
  */
 export function Interests() {
-  const section = useRef<HTMLElement>(null);
-  const tracks = useMemo(() => INTERESTS.map(() => createRef<HTMLDivElement>()), []);
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [hovered, setHovered] = useState<string | null>(null);
-  const [want3d, setWant3d] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [near, setNear] = useState(false);
-
-  // Only load (and only render) the scene while the section is near view.
-  useEffect(() => {
-    const el = section.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: "300px 0px" });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!near || want3d || !canUseWebGL()) return;
-    return whenIdle(() => setWant3d(true));
-  }, [near, want3d]);
-
-  const onReady = useCallback(() => setReady(true), []);
-
-  const slots: SceneSlot[] = INTERESTS.map((interest, i) => ({
-    id: interest.id,
-    model: interest.model,
-    track: tracks[i] as React.RefObject<HTMLElement>,
-    hovered: hovered === interest.id,
-    visible: !flipped[interest.id],
-  }));
 
   return (
-    <section ref={section} id="beyond" className="relative border-t-[1.5px] border-mist py-24 md:py-32">
+    <section id="beyond" className="relative border-t-[1.5px] border-mist py-24 md:py-32">
       <Container>
         <SectionHeading
           index="05"
@@ -65,7 +32,7 @@ export function Interests() {
           lead="What I do away from Figma. Tap a card to flip it."
         />
 
-          <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-16 md:gap-4 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-16 md:gap-4 lg:grid-cols-4">
           {INTERESTS.map((interest, i) => {
             const isFlipped = Boolean(flipped[interest.id]);
             return (
@@ -90,8 +57,8 @@ export function Interests() {
                         <span>0{i + 1}</span>
                         <span aria-hidden="true">↻</span>
                       </span>
-                      <span ref={tracks[i]} className="relative -mx-4 flex-1 md:-mx-6">
-                        <Glyph model={interest.model} className={cn("transition-opacity duration-700", ready && "opacity-0")} />
+                      <span className="relative -mx-4 flex-1 md:-mx-6">
+                        <InterestArt model={interest.model} hovered={hovered === interest.id && !isFlipped} index={i} />
                       </span>
                       <span className="font-display text-body-l font-medium text-ink md:text-display-m">{interest.title}</span>
                     </span>
@@ -116,56 +83,9 @@ export function Interests() {
               </li>
             );
           })}
-          </ul>
+        </ul>
       </Container>
-
-      {want3d && (
-        <SceneBoundary onError={() => setReady(false)}>
-          <InterestsScene slots={slots} active={near} onReady={onReady} />
-        </SceneBoundary>
-      )}
     </section>
   );
 }
 
-/** Lightweight SVG stand-ins shown before (or instead of) the WebGL objects. */
-function Glyph({ model, className }: { model: SceneSlot["model"]; className?: string }) {
-  const common = "absolute inset-0 m-auto h-1/2 w-1/2 text-graphite";
-  const paths: Record<SceneSlot["model"], React.ReactNode> = {
-    controller: (
-      <>
-        <path d="M18 34h28a10 10 0 0 1 10 10l-2 8a6 6 0 0 1-10 2l-6-6H26l-6 6a6 6 0 0 1-10-2l-2-8a10 10 0 0 1 10-10z" />
-        <path d="M22 41v8M18 45h8" />
-        <circle cx="44" cy="42" r="2" fill="#0b6e79" stroke="none" />
-        <circle cx="48" cy="46" r="2" />
-      </>
-    ),
-    cat: (
-      <>
-        <path d="M16 26l4-12 9 8h6l9-8 4 12v12c0 12-9 18-16 18s-16-6-16-18z" />
-        <circle cx="26" cy="36" r="2.5" fill="#0b6e79" stroke="none" />
-        <circle cx="38" cy="36" r="2.5" fill="#0b6e79" stroke="none" />
-        <path d="M32 42v2M28 46c2 2 6 2 8 0" />
-      </>
-    ),
-    helmet: (
-      <>
-        <path d="M12 40a20 20 0 0 1 40 0v10H22a10 10 0 0 1-10-10z" />
-        <path d="M30 32h20v8H30z" />
-        <path d="M14 30h36" stroke="#0b6e79" />
-      </>
-    ),
-    globe: (
-      <>
-        <circle cx="32" cy="32" r="18" />
-        <path d="M14 32h36M32 14c6 6 6 30 0 36M32 14c-6 6-6 30 0 36" />
-        <circle cx="40" cy="24" r="2.5" fill="#0b6e79" stroke="none" />
-      </>
-    ),
-  };
-  return (
-    <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={cn(common, className)}>
-      {paths[model]}
-    </svg>
-  );
-}

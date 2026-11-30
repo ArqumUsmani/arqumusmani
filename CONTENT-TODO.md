@@ -13,14 +13,13 @@ The site is complete and builds without these. Each item below swaps a safe defa
 
 ## Visuals
 
-- **3D character for the hero.** The hero currently uses your photo cut-out
-  (`design-assets/portraits/Front.png`). To swap in the 3D version:
-  1. In ChatGPT (image), Gemini or Midjourney, attach `Front.png` and use the
-     prompt in the "3D character prompt" section at the bottom of this file.
-  2. Save the result as a PNG with a **transparent background**, e.g.
-     `design-assets/portraits/character.png`.
-  3. Run `node scripts/make-hero-figure.mjs design-assets/portraits/character.png`.
-     It overwrites `public/about/hero-figure.webp`; no code changes needed.
+- **3D character in the hero.** Done: `design-assets/character/source.jpg`
+  (the Gemini render) is rigged into layers in `public/character/`. To swap in
+  a new render on a light, plain background (same pose), save it over
+  `source.jpg` and run:
+  `node scripts/cutout-character.mjs && node scripts/make-character-rig.mjs`.
+  A different pose needs the arm and eye coordinates at the top of
+  `scripts/make-character-rig.mjs` updated.
 
 | What | Where it goes |
 |---|---|

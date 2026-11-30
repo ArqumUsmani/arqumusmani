@@ -284,6 +284,55 @@ html.has-custom-cursor * {
   35% { transform: scale(1.28) rotate(-8deg); }
   100% { transform: scale(1); }
 }
+/* Feather glyph: sways from its quill; twirls on hover, twice when poked. */
+.feather-sway {
+  transform-origin: 50% 96%;
+  animation: feather-sway 5.5s ease-in-out infinite;
+}
+@keyframes feather-sway {
+  0%, 100% { transform: rotateZ(-4deg) rotateY(-18deg); }
+  50% { transform: rotateZ(5deg) rotateY(20deg) translateY(-3%); }
+}
+.feather-twirl { animation: feather-twirl 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.feather-twirl-2 { animation: feather-twirl 1.3s cubic-bezier(0.3, 0.7, 0.2, 1); --turns: 720deg; }
+@keyframes feather-twirl {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(var(--turns, 360deg)); }
+}
+
+/* Interest objects: float over their shadow; one move each on hover. */
+.art-float { animation: art-float 5s ease-in-out infinite; }
+@keyframes art-float { 50% { transform: translateY(-4%); } }
+.art-shadow { animation: art-shadow 5s ease-in-out infinite; }
+@keyframes art-shadow { 50% { transform: scale(0.82); opacity: 0.6; } }
+.art-rumble { animation: art-rumble 0.42s linear 2; }
+@keyframes art-rumble {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-1.2%, 0.6%) rotate(-1.4deg); }
+  25% { transform: translate(1.2%, -0.6%) rotate(1.4deg); }
+  37% { transform: translate(-1%, -0.4%) rotate(-1deg); }
+  50% { transform: translate(1%, 0.4%) rotate(1deg); }
+  62% { transform: translate(-0.6%, 0) rotate(-0.6deg); }
+  75% { transform: translate(0.6%, 0) rotate(0.6deg); }
+}
+.art-purr { animation: art-purr 0.5s ease-in-out 3; transform-origin: 50% 92%; }
+@keyframes art-purr { 50% { transform: scale(1.015, 0.975); } }
+.art-nod { animation: art-nod 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); transform-origin: 50% 85%; }
+@keyframes art-nod {
+  0%, 100% { transform: none; }
+  30% { transform: rotate(-9deg); }
+  60% { transform: rotate(5deg); }
+  80% { transform: rotate(-2deg); }
+}
+.art-wobble { animation: art-wobble 1.1s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes art-wobble {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-12deg) scale(1.04); }
+  55% { transform: rotate(7deg) scale(1.04); }
+  80% { transform: rotate(-3deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .feather-pop { animation: none; }
+  .feather-pop, .feather-sway, .feather-twirl, .feather-twirl-2,
+  .art-float, .art-shadow, .art-rumble, .art-purr, .art-nod, .art-wobble { animation: none; }
 }

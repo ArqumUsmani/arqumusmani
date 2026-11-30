@@ -2,7 +2,7 @@ import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/primitives/Reveal";
 import { Button } from "@/components/primitives/Button";
 import { CopyEmail } from "@/components/home/CopyEmail";
-import { PeacockEye } from "@/components/three/PeacockEye";
+import { PeacockEye } from "@/components/art/PeacockEye";
 import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 
 export function Contact() {

@@ -111,7 +111,9 @@ export function Button({
     </Link>
   );
 
-  if (!magnetic || reduceMotion) return link;
+  // The magnetic wrapper renders either way (reduced motion only switches the
+  // pull off), so server and client HTML match on hydration.
+  if (!magnetic) return link;
 
   return (
     <motion.span
@@ -119,7 +121,7 @@ export function Button({
       className="inline-flex"
       style={{ x: sx, y: sy }}
       onPointerMove={(e) => {
-        if (e.pointerType !== "mouse" || !ref.current) return;
+        if (reduceMotion || e.pointerType !== "mouse" || !ref.current) return;
         const rect = ref.current.getBoundingClientRect();
         x.set((e.clientX - (rect.left + rect.width / 2)) * 0.3);
         y.set((e.clientY - (rect.top + rect.height / 2)) * 0.4);
