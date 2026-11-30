@@ -39,7 +39,7 @@ export default async function WorkPage() {
             <li key={project.id}>
               <Reveal index={i % 2}>
                 <Link href={project.href!} data-cursor="View" className="group block">
-                  <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-mist bg-fog">
+                  <div className="relative overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog">
                     {project.cover && (
                       <Image
                         src={project.cover}
@@ -61,7 +61,7 @@ export default async function WorkPage() {
                         {project.client} / {project.period} {project.nda && "/ NDA"}
                       </p>
                     </div>
-                    <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-mist transition-all duration-300 group-hover:-rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
+                    <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border-[1.5px] border-mist transition-all duration-300 group-hover:-rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
                       →
                     </span>
                   </div>

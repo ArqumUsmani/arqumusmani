@@ -21,7 +21,7 @@ export function Annotated({ src, alt, width, height, notes }: AnnotatedProps) {
       data-mdx-annotated=""
     >
       <div className="md:col-span-7">
-        <div className="border border-mist bg-fog">
+        <div className="border-[1.5px] border-mist bg-fog">
           <Image
             src={src}
             alt={alt}

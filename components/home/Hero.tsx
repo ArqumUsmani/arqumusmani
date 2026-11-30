@@ -34,7 +34,7 @@ export function Hero({ cards, years }: { cards: FanCard[]; years: number }) {
           <p className="font-mono text-mono-label uppercase text-graphite">
             Senior {SITE_CONFIG.role} <span className="text-ash">· {years}+ years</span>
           </p>
-          <p className="inline-flex items-center gap-2 rounded-full border border-mist bg-fog px-4 py-2 font-mono text-mono-label uppercase text-ink">
+          <p className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-mist bg-fog px-4 py-2 font-mono text-mono-label uppercase text-ink">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />

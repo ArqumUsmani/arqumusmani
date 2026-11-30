@@ -25,14 +25,14 @@
        mist     = hairlines        (bone @ ~14%)
        fog      = raised surfaces  (bone @ ~5%)
        signal   = the one accent. Text ON signal is always `paper`.
-     Contrast on #0e0e0e: ink 16.9:1, graphite 9.3:1, ash 5.3:1, signal 15.6:1. */
+     Contrast on #0e0e0e: ink 16.9:1, graphite 9.3:1, ash 5.3:1, signal (saffron) 8.9:1; paper on signal 8.9:1. */
   --color-paper: #0e0e0e;
   --color-ink: #f2efe8;
   --color-graphite: #b3b1ab;
   --color-ash: #8a8883;
   --color-mist: #2c2c2a;
   --color-fog: #161615;
-  --color-signal: #c6ff3d;
+  --color-signal: #e9a23b;
 
   /* Type scale — fluid display steps + fixed body/mono steps */
   /* Bounded by both width and height so the whole hero fits one screen. */
@@ -233,10 +233,10 @@ html.has-custom-cursor * {
   background-size: 28px 28px;
 }
 
-/* Hairline card: 1px bone/12 border on a fog surface. */
+/* Hairline card: 1.5px border (the site-wide border weight) on a fog surface. */
 .card-hairline {
   background-color: var(--color-fog);
-  border: 1px solid var(--color-mist);
+  border: 1.5px solid var(--color-mist);
   border-radius: var(--radius-xl);
 }
 
@@ -252,7 +252,7 @@ html.has-custom-cursor * {
 /* Text stroke for outlined display words. */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px var(--color-ash);
+  -webkit-text-stroke: 1.5px var(--color-ash);
 }
 
 /* Signal pulses travelling along the "trusted by" connector lines. */

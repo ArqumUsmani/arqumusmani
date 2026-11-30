@@ -41,7 +41,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </p>
           <h1 className="font-display text-display-l text-ink">{fm.title}</h1>
           <p className="mt-6 text-body-l text-graphite">{fm.excerpt}</p>
-          <article className="mt-16 border-t border-mist pt-16">{content}</article>
+          <article className="mt-16 border-t-[1.5px] border-mist pt-16">{content}</article>
           <div className="mt-20">
             <ArrowLink href="/blog">All writing</ArrowLink>
           </div>

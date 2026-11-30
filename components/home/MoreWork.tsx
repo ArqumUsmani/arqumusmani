@@ -22,7 +22,7 @@ export function MoreWork({ projects }: { projects: ProjectSummary[] }) {
             aria-pressed={active === domain}
             onClick={() => setActive(domain)}
             className={cn(
-              "rounded-full border px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-200",
+              "rounded-full border-[1.5px] px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-200",
               active === domain ? "border-signal bg-signal text-paper" : "border-mist text-graphite hover:border-ink hover:text-ink",
             )}
           >
@@ -32,7 +32,7 @@ export function MoreWork({ projects }: { projects: ProjectSummary[] }) {
         ))}
       </div>
 
-      <ul className="mt-10 border-t border-mist">
+      <ul className="mt-10 border-t-[1.5px] border-mist">
         <AnimatePresence initial={false} mode="popLayout">
           {shown.map((project) => (
             <motion.li
@@ -42,7 +42,7 @@ export function MoreWork({ projects }: { projects: ProjectSummary[] }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.3 }}
-              className="border-b border-mist"
+              className="border-b-[1.5px] border-mist"
             >
               <Row project={project} />
             </motion.li>

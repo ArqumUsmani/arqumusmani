@@ -52,7 +52,7 @@ export function Interests({ years }: { years: number }) {
   }));
 
   return (
-    <section ref={section} id="beyond" className="relative border-t border-mist py-24 md:py-36">
+    <section ref={section} id="beyond" className="relative border-t-[1.5px] border-mist py-24 md:py-36">
       <Container>
         <SectionHeading
           index="05"
@@ -83,7 +83,7 @@ export function Interests({ years }: { years: number }) {
                 sizes="(max-width: 1024px) 80vw, 30vw"
                 className="relative mx-auto -mb-6 mt-auto h-auto w-[78%] grayscale"
               />
-              <figcaption className="relative -mx-6 -mb-6 border-t border-mist bg-fog/90 p-6 backdrop-blur">
+              <figcaption className="relative -mx-6 -mb-6 border-t-[1.5px] border-mist bg-fog/90 p-6 backdrop-blur">
                 <p className="text-body-s text-graphite">
                   <span className="text-ink">I&rsquo;m Arqum.</span> I&rsquo;ve spent {years}+ years designing and building software for factory floors, fuel
                   stations, hospitals and HR teams. When I&rsquo;m not working, I&rsquo;m usually doing one of these.
@@ -124,7 +124,7 @@ export function Interests({ years }: { years: number }) {
                     </span>
 
                     {/* Back */}
-                    <span className="backface-hidden absolute inset-0 flex flex-col justify-end overflow-hidden rounded-[var(--radius-xl)] border border-signal bg-signal p-4 text-paper [transform:rotateY(180deg)] md:p-6">
+                    <span className="backface-hidden absolute inset-0 flex flex-col justify-end overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-signal bg-signal p-4 text-paper [transform:rotateY(180deg)] md:p-6">
                       {interest.photo ? (
                         <>
                           <Image src={interest.photo} alt="" fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
@@ -166,15 +166,15 @@ function Glyph({ model, className }: { model: SceneSlot["model"]; className?: st
       <>
         <path d="M18 34h28a10 10 0 0 1 10 10l-2 8a6 6 0 0 1-10 2l-6-6H26l-6 6a6 6 0 0 1-10-2l-2-8a10 10 0 0 1 10-10z" />
         <path d="M22 41v8M18 45h8" />
-        <circle cx="44" cy="42" r="2" fill="#c6ff3d" stroke="none" />
+        <circle cx="44" cy="42" r="2" fill="#e9a23b" stroke="none" />
         <circle cx="48" cy="46" r="2" />
       </>
     ),
     cat: (
       <>
         <path d="M16 26l4-12 9 8h6l9-8 4 12v12c0 12-9 18-16 18s-16-6-16-18z" />
-        <circle cx="26" cy="36" r="2.5" fill="#c6ff3d" stroke="none" />
-        <circle cx="38" cy="36" r="2.5" fill="#c6ff3d" stroke="none" />
+        <circle cx="26" cy="36" r="2.5" fill="#e9a23b" stroke="none" />
+        <circle cx="38" cy="36" r="2.5" fill="#e9a23b" stroke="none" />
         <path d="M32 42v2M28 46c2 2 6 2 8 0" />
       </>
     ),
@@ -182,14 +182,14 @@ function Glyph({ model, className }: { model: SceneSlot["model"]; className?: st
       <>
         <path d="M12 40a20 20 0 0 1 40 0v10H22a10 10 0 0 1-10-10z" />
         <path d="M30 32h20v8H30z" />
-        <path d="M14 30h36" stroke="#c6ff3d" />
+        <path d="M14 30h36" stroke="#e9a23b" />
       </>
     ),
     globe: (
       <>
         <circle cx="32" cy="32" r="18" />
         <path d="M14 32h36M32 14c6 6 6 30 0 36M32 14c-6 6-6 30 0 36" />
-        <circle cx="40" cy="24" r="2.5" fill="#c6ff3d" stroke="none" />
+        <circle cx="40" cy="24" r="2.5" fill="#e9a23b" stroke="none" />
       </>
     ),
   };

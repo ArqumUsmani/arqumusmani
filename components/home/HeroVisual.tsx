@@ -58,7 +58,7 @@ function CssFan({ cards, className }: { cards: FanCard[]; className?: string }) 
             href={card.href}
             data-cursor="View"
             aria-label={`Case study: ${card.title}`}
-            className="absolute w-[min(52vw,340px)] overflow-hidden rounded-xl border border-mist bg-fog shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] transition-transform duration-700 ease-signature hover:z-20 hover:!scale-105 md:w-[min(30vw,380px)]"
+            className="absolute w-[min(52vw,340px)] overflow-hidden rounded-xl border-[1.5px] border-mist bg-fog shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] transition-transform duration-700 ease-signature hover:z-20 hover:!scale-105 md:w-[min(30vw,380px)]"
             style={
               {
                 zIndex: 10 - Math.abs(offset),

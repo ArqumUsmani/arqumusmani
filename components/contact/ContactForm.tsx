@@ -10,7 +10,7 @@ import { contactSchema, ENGAGEMENT_TYPES, type ContactFormValues } from "@/lib/c
 // No outline-none: the global :focus-visible ring must never be suppressed.
 // The border-ink shift is additive feedback, not a replacement for it.
 const inputClassName =
-  "w-full border border-mist bg-paper px-4 py-3 text-body text-ink transition-colors duration-150 focus:border-ink";
+  "w-full border-[1.5px] border-mist bg-paper px-4 py-3 text-body text-ink transition-colors duration-150 focus:border-ink";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -99,7 +99,7 @@ export function ContactForm() {
             <label
               key={type}
               className={cn(
-                "cursor-pointer rounded-full border px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-150",
+                "cursor-pointer rounded-full border-[1.5px] px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-150",
                 "border-mist text-graphite has-[:checked]:border-signal has-[:checked]:bg-signal has-[:checked]:text-paper",
                 // The real <input> is sr-only, so the global :focus-visible
                 // ring lands on a clipped 1px box. Mirror it onto the label.

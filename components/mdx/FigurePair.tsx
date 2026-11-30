@@ -18,7 +18,7 @@ export function FigurePair({ items }: FigurePairProps) {
     <div className="my-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:my-16 md:gap-8" data-mdx-figure-pair="">
       {items.map((item) => (
         <figure key={item.src}>
-          <div className="border border-mist bg-fog">
+          <div className="border-[1.5px] border-mist bg-fog">
             <Image
               src={item.src}
               alt={item.alt}

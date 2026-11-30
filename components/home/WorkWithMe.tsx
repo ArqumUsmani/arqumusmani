@@ -15,7 +15,7 @@ const PROMISES = [
 
 export function WorkWithMe() {
   return (
-    <section id="hire" className="relative border-t border-mist py-24 md:py-36">
+    <section id="hire" className="relative border-t-[1.5px] border-mist py-24 md:py-36">
       <Container>
         <SectionHeading
           index="06"
@@ -35,7 +35,7 @@ export function WorkWithMe() {
               <Reveal key={engagement.id} index={i} className="h-full">
                 <article
                   className={cn(
-                    "relative flex h-full flex-col rounded-[var(--radius-xl)] border p-7 md:p-9",
+                    "relative flex h-full flex-col rounded-[var(--radius-xl)] border-[1.5px] p-7 md:p-9",
                     primary ? "border-signal bg-signal text-paper" : "border-mist bg-fog text-ink",
                   )}
                 >
@@ -44,7 +44,7 @@ export function WorkWithMe() {
                     <span
                       className={cn(
                         "rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em]",
-                        primary ? "bg-paper text-signal" : "border border-mist text-graphite",
+                        primary ? "bg-paper text-signal" : "border-[1.5px] border-mist text-graphite",
                       )}
                     >
                       {engagement.tag}
@@ -52,7 +52,7 @@ export function WorkWithMe() {
                   </div>
                   <h3 className="mt-12 font-display text-display-m">{engagement.title}</h3>
                   <p className={cn("mt-4 text-body-s", primary ? "text-paper/80" : "text-graphite")}>{engagement.body}</p>
-                  <ul className={cn("mt-8 space-y-2.5 border-t pt-6", primary ? "border-paper/20" : "border-mist")}>
+                  <ul className={cn("mt-8 space-y-2.5 border-t-[1.5px] pt-6", primary ? "border-paper/20" : "border-mist")}>
                     {engagement.points.map((point) => (
                       <li key={point} className={cn("flex gap-3 text-body-s", primary ? "text-paper" : "text-graphite")}>
                         <span aria-hidden="true">→</span>
@@ -73,7 +73,7 @@ export function WorkWithMe() {
           </Reveal>
           <ul className="md:col-span-7">
             {PROMISES.map((promise, i) => (
-              <li key={promise} className="border-b border-mist first:border-t">
+              <li key={promise} className="border-b-[1.5px] border-mist first:border-t-[1.5px]">
                 <Reveal index={i} className="flex gap-5 py-5">
                   <span className="font-mono text-mono-label text-signal">0{i + 1}</span>
                   <span className="text-body text-graphite">{promise}</span>

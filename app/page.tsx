@@ -47,7 +47,7 @@ export default async function HomePage() {
       <GlanceStrip stats={stats} />
       <TrustedBy />
 
-      <section id="work" className="relative border-t border-mist pt-24 md:pt-36">
+      <section id="work" className="relative border-t-[1.5px] border-mist pt-24 md:pt-36">
         <Container>
           <SectionHeading
             index="02"

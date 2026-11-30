@@ -21,7 +21,7 @@ type HeroFanProps = {
 
 const CARD_W = 2.9;
 const CARD_H = CARD_W / 1.6;
-const LIME = new THREE.Color("#c6ff3d");
+const ACCENT = new THREE.Color("#e9a23b");
 const SLAB = new THREE.Color("#1a1a19");
 
 function Card({
@@ -66,7 +66,7 @@ function Card({
     const sc = g.scale.x + (targetScale - g.scale.x) * k;
     g.scale.setScalar(sc);
 
-    if (slabMat.current) slabMat.current.emissive.lerp(isHovered ? LIME : SLAB, k);
+    if (slabMat.current) slabMat.current.emissive.lerp(isHovered ? ACCENT : SLAB, k);
   });
 
   return (
@@ -126,7 +126,7 @@ export default function HeroFan({ cards, progress, onReady, onHoverChange }: Her
     >
       <ambientLight intensity={0.8} />
       <directionalLight position={[3, 4, 5]} intensity={1.2} />
-      <pointLight position={[-4, -2, 3]} color="#c6ff3d" intensity={6} distance={12} />
+      <pointLight position={[-4, -2, 3]} color="#e9a23b" intensity={6} distance={12} />
       <Suspense fallback={null}>
         <Rig>
           {ordered.map((card, i) => (

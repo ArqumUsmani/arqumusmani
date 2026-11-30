@@ -13,7 +13,7 @@ type ChainedNavProps = {
 export function ChainedNav({ slug, title, domain }: ChainedNavProps) {
   return (
     <Section
-      className="border-t border-mist"
+      className="border-t-[1.5px] border-mist"
     >
       <Container>
         <Link href={`/work/${slug}`} className="group block">

@@ -34,8 +34,8 @@ export function Loader() {
         </div>
         <div>
           <p className="intro-count font-display text-[clamp(6rem,22vw,20rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-ink tabular-nums" />
-          <div className="mt-6 h-px w-full bg-mist">
-            <div className="intro-bar h-px origin-left bg-signal" />
+          <div className="mt-6 h-[1.5px] w-full bg-mist">
+            <div className="intro-bar h-[1.5px] origin-left bg-signal" />
           </div>
           <p className="mt-4 font-mono text-mono-label uppercase text-ash">Designing it. Building it. Shipping it.</p>
         </div>

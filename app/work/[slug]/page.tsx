@@ -56,9 +56,9 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           <Reveal inView={false}>
             <p className="mb-6 flex flex-wrap items-center gap-3 font-mono text-mono-label uppercase text-ash">
               <span className="text-signal">{fm.domain}</span>
-              <span className="h-px w-6 bg-mist" aria-hidden="true" />
+              <span className="h-[1.5px] w-6 bg-mist" aria-hidden="true" />
               {fm.client}
-              {fm.nda && <span className="rounded-full border border-mist px-2.5 py-1 text-[10px]">NDA</span>}
+              {fm.nda && <span className="rounded-full border-[1.5px] border-mist px-2.5 py-1 text-[10px]">NDA</span>}
             </p>
           </Reveal>
           {/* Not wrapped in Reveal: it's the LCP element on a direct visit. */}
@@ -81,7 +81,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
         </Container>
 
         <Container className="mt-12 md:mt-16">
-          <div className="overflow-hidden rounded-[var(--radius-2xl)] border border-mist bg-fog">
+          <div className="overflow-hidden rounded-[var(--radius-2xl)] border-[1.5px] border-mist bg-fog">
             <Image src={fm.cover} alt={`Illustration for ${fm.title}`} width={1600} height={1000} priority unoptimized className="h-auto w-full" />
           </div>
         </Container>
@@ -97,7 +97,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
             </Reveal>
             <ul className="md:col-span-8">
               {fm.impact.map((item, i) => (
-                <li key={item} className="border-b border-mist first:border-t">
+                <li key={item} className="border-b-[1.5px] border-mist first:border-t-[1.5px]">
                   <Reveal index={i} className="flex gap-5 py-5">
                     <span className="font-mono text-mono-label text-signal">0{i + 1}</span>
                     <span className="text-body-l text-ink">{item}</span>
@@ -112,7 +112,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               <p className="font-mono text-mono-label uppercase text-ash md:col-span-4">Scope & stack</p>
               <ul className="flex flex-wrap gap-2 md:col-span-8">
                 {fm.stack.map((item) => (
-                  <li key={item} className="rounded-full border border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
+                  <li key={item} className="rounded-full border-[1.5px] border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
                     {item}
                   </li>
                 ))}
@@ -127,7 +127,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           <Container>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8">
               {fm.gallery.map((src, i) => (
-                <div key={src} className="overflow-hidden rounded-[var(--radius-xl)] border border-mist bg-fog">
+                <div key={src} className="overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog">
                   <Image src={src} alt={`${fm.title}: image ${i + 1}`} width={1600} height={1000} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full" />
                 </div>
               ))}
@@ -136,7 +136,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
         </section>
       )}
 
-      <section className="border-t border-mist py-20 md:py-28">
+      <section className="border-t-[1.5px] border-mist py-20 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-8 md:col-start-5">
