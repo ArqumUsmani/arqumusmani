@@ -83,7 +83,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   exit={{ opacity: 0 }}
                   transition={{ duration: reduceMotion ? 0 : 0.35 }}
                 >
-                  <p className="mt-4 max-w-[20ch] font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">{current.chapter}</p>
+                  <p className="mt-4 max-w-[20ch] font-display text-[1.75rem] font-medium leading-8 tracking-[-0.02em] text-ink">{current.chapter}</p>
                   <p className="mt-2 font-mono text-mono-label uppercase text-ash">{current.org}</p>
                 </motion.div>
               </AnimatePresence>

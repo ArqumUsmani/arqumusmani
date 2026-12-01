@@ -29,7 +29,7 @@ export function WorkGrid({ projects }: { projects: ProjectSummary[] }) {
               </div>
               <div className="mt-4 flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="font-display text-[1.5rem] font-medium leading-tight tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-signal">
+                  <h3 className="font-display text-[1.5rem] font-medium leading-8 tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-signal">
                     {project.title}
                   </h3>
                   <p className="mt-2 font-mono text-mono-label uppercase text-ash">

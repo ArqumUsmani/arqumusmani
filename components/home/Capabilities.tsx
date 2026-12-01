@@ -30,7 +30,7 @@ export function Capabilities() {
             <Reveal key={cap.id} index={i} className="h-full">
               <article className="card-hairline group relative flex h-full flex-col overflow-hidden p-6 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-signal/50 md:p-8">
                 <p className="font-mono text-mono-label text-signal">0{i + 1}</p>
-                <h3 className="mt-8 font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] text-ink">{cap.title}</h3>
+                <h3 className="mt-8 font-display text-[1.75rem] font-medium leading-8 tracking-[-0.02em] text-ink">{cap.title}</h3>
                 <p className="mt-4 text-body-s text-graphite">{cap.lead}</p>
                 <ul className="mt-auto flex flex-wrap gap-2 pt-8">
                   {cap.tags.map((tag) => (

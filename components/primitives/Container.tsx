@@ -6,7 +6,7 @@ export function Container({ className, ...props }: ContainerProps) {
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-page px-[clamp(1.25rem,5vw,6rem)]",
+        "mx-auto w-full max-w-page px-[clamp(1.5rem,5vw,6rem)]",
         className,
       )}
       {...props}
