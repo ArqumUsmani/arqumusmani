@@ -14,15 +14,15 @@ import { cn } from "@/lib/cn";
  * pointer and plays a flourish on hover. Click / tap / Enter flips the tile
  * to the photo.
  */
-export function Interests() {
+export function Interests({ index }: { index: string }) {
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
-    <section id="beyond" className="relative border-t-[1.5px] border-mist py-24 md:py-32">
+    <section id="beyond" className="relative border-t-[1px] border-mist py-24 md:py-32">
       <Container>
         <SectionHeading
-          index="05"
+          index={index}
           eyebrow="Beyond the screen"
           title={
             <>
@@ -32,7 +32,7 @@ export function Interests() {
           lead="What I do away from Figma. Tap a card to flip it."
         />
 
-        <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-16 md:gap-4 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-2 gap-4 md:mt-16 lg:grid-cols-4">
           {INTERESTS.map((interest, i) => {
             const isFlipped = Boolean(flipped[interest.id]);
             return (
@@ -64,7 +64,7 @@ export function Interests() {
                     </span>
 
                     {/* Back */}
-                    <span className="backface-hidden absolute inset-0 flex flex-col justify-end overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-signal bg-signal p-4 text-paper [transform:rotateY(180deg)] md:p-6">
+                    <span className="backface-hidden absolute inset-0 flex flex-col justify-end overflow-hidden rounded-[var(--radius-xl)] border-[1px] border-signal bg-signal p-4 text-paper [transform:rotateY(180deg)] md:p-6">
                       {interest.photo ? (
                         <>
                           <Image src={interest.photo} alt="" fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />

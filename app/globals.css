@@ -59,19 +59,19 @@
   --text-display-m--font-weight: 600;
 
   --text-body-l: 1.25rem;
-  --text-body-l--line-height: 1.55;
+  --text-body-l--line-height: 2rem; /* 32 */
   --text-body-l--font-weight: 400;
 
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.65;
+  --text-body--line-height: 1.75rem; /* 28 */
   --text-body--font-weight: 400;
 
   --text-body-s: 0.9375rem;
-  --text-body-s--line-height: 1.6;
+  --text-body-s--line-height: 1.5rem; /* 24 */
   --text-body-s--font-weight: 400;
 
   --text-mono-label: 0.75rem;
-  --text-mono-label--line-height: 1.4;
+  --text-mono-label--line-height: 1rem; /* 16 */
   --text-mono-label--letter-spacing: 0.08em;
   --text-mono-label--font-weight: 500;
 
@@ -235,10 +235,11 @@ html.has-custom-cursor * {
   background-size: 28px 28px;
 }
 
-/* Hairline card: 1.5px border (the site-wide border weight) on a fog surface. */
+/* Hairline card: 1px border (the site-wide border weight: Chrome draws 1px as 1px,
+   so anything thicker than 1 and thinner than 2 renders differently per browser). */
 .card-hairline {
   background-color: var(--color-fog);
-  border: 1.5px solid var(--color-mist);
+  border: 1px solid var(--color-mist);
   border-radius: var(--radius-xl);
 }
 
@@ -252,7 +253,7 @@ html.has-custom-cursor * {
       concentric with the curve, so that side gets (h − icon)/2.
    Gaps are measured from the outside edge, so a border is subtracted.
      pill-12                height in spacing units (responsive: md:pill-16)
-     pill-border            the 1.5px hairline, counted in the padding
+     pill-border            the 1px hairline, counted in the padding
      pill-icon-start | -end that end holds an icon of --pill-icon (1em) */
 @utility pill-* {
   --pill-h: calc(var(--spacing) * --value(number));
@@ -264,8 +265,8 @@ html.has-custom-cursor * {
   padding-inline-end: calc(var(--pill-pe, var(--pill-text)) - var(--pill-bw, 0px));
 }
 @utility pill-border {
-  --pill-bw: 1.5px;
-  border-width: 1.5px;
+  --pill-bw: 1px;
+  border-width: 1px;
 }
 @utility pill-icon-start {
   --pill-ps: var(--pill-end);

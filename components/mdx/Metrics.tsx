@@ -18,7 +18,7 @@ export function Metrics({ items }: MetricsProps) {
       {items.map((item) => (
         <div key={item.label}>
           <p className="text-display-l tabular-nums text-ink">{item.value}</p>
-          <MonoLabel as="p" className="mt-3">
+          <MonoLabel as="p" className="mt-2">
             {item.label}
           </MonoLabel>
         </div>

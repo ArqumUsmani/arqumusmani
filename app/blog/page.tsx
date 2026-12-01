@@ -28,10 +28,10 @@ export default async function BlogIndex() {
           Short write-ups on product design, UX engineering, and what I learn shipping real products. Also shared on LinkedIn and Instagram.
         </p>
 
-        <ul className="mt-16 border-t-[1.5px] border-mist md:mt-24">
+        <ul className="mt-16 border-t-[1px] border-mist md:mt-24">
           {posts.length === 0 && <li className="py-10 text-body text-ash">No posts yet.</li>}
           {posts.map(({ frontmatter: post }) => (
-            <li key={post.slug} className="border-b-[1.5px] border-mist">
+            <li key={post.slug} className="border-b-[1px] border-mist">
               <Link href={`/blog/${post.slug}`} className="group grid gap-2 py-8 md:grid-cols-12 md:items-baseline md:gap-6">
                 <p className="font-mono text-mono-label uppercase text-ash md:col-span-2">{post.date}</p>
                 <div className="md:col-span-8">

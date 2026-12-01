@@ -25,7 +25,7 @@ export function CopyEmail({ email }: { email: string }) {
       href={`mailto:${email}`}
       onClick={onClick}
       data-cursor="Copy"
-      className="group pill-14 pill-border inline-flex items-center gap-3 border-mist font-mono text-mono-label uppercase tracking-[0.08em] text-ink transition-colors duration-300 hover:border-ink md:pill-16"
+      className="group pill-14 pill-border inline-flex items-center gap-4 border-mist font-mono text-mono-label uppercase tracking-[0.08em] text-ink transition-colors duration-300 hover:border-ink md:pill-16"
     >
       <span className="normal-case tracking-normal">{email}</span>
       <span aria-live="polite" className={copied ? "text-signal" : "text-ash"}>

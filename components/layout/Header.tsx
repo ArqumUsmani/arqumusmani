@@ -41,15 +41,15 @@ export function Header() {
   }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:px-6 md:pt-5">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 md:px-6 md:pt-6">
       <motion.div
         layout={!reduceMotion}
         transition={{ type: "spring", stiffness: 260, damping: 32 }}
         className={cn(
-          // Nested pills stay concentric: the right-hand control gets the same
-          // 6px gap on top, bottom and end, and the left padding equals the
-          // logo's vertical gap ((44|48 + 12 - 32) / 2), so both ends nest.
-          "pointer-events-auto flex items-center justify-between gap-6 rounded-full border-[1.5px] p-1.5 pl-3 md:pl-3.5",
+          // Nested pills stay concentric: the 48px control on the right gets the
+          // same 8px gap on top, bottom and end; the bar is 48 + 16 + 2 = 66px,
+          // so the 32px logo sits concentric at (66 - 32) / 2 - 1 = 16px.
+          "pointer-events-auto flex items-center justify-between gap-6 rounded-full border-[1px] p-2 pl-4",
           "transition-[background-color,border-color,box-shadow] duration-500",
           condensed
             ? "w-auto border-mist bg-paper/75 shadow-[0_10px_40px_-16px_rgb(17_17_17/0.25)] backdrop-blur-xl reduce-transparency:bg-paper reduce-transparency:backdrop-blur-none"
@@ -59,7 +59,7 @@ export function Header() {
         <Link
           href="/"
           aria-label="Arqum Usmani — home"
-          className="group flex items-center gap-3 font-display text-body font-semibold tracking-[-0.01em] text-ink"
+          className="group flex items-center gap-2 font-display text-body font-semibold tracking-[-0.01em] text-ink"
         >
           <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[13px] font-bold text-paper transition-colors duration-300 group-hover:bg-signal">
             AU
@@ -91,7 +91,7 @@ export function Header() {
           onClick={() => setMenuOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
-          className="pill-11 grid place-items-center bg-ink font-mono text-mono-label uppercase text-paper md:hidden"
+          className="pill-12 grid place-items-center bg-ink font-mono text-mono-label uppercase text-paper md:hidden"
         >
           Menu
         </button>

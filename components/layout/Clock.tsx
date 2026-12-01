@@ -39,7 +39,7 @@ export function Clock() {
       <span className="tabular-nums text-graphite">{now.time}</span> my time
       <span aria-hidden="true" className="mx-2 text-mist">/</span>
       {now.status}
-      <span aria-hidden="true" className="ml-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-signal align-middle" />
+      <span aria-hidden="true" className="ml-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-signal align-middle" />
     </p>
   );
 }

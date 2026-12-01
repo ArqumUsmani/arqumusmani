@@ -20,13 +20,13 @@ export function MetaBar({ role, via, timeline, platform, domain, team }: MetaBar
   ];
 
   return (
-    <div className="mt-12 border-y-[1.5px] border-mist md:mt-16">
+    <div className="mt-12 border-y-[1px] border-mist md:mt-16">
       <Container>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 sm:grid-cols-3 md:grid-cols-5 md:gap-6 md:py-7">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-6 py-6 sm:grid-cols-3 md:grid-cols-5 md:py-8">
           {fields.map(({ label, value }) => (
             <div key={label}>
               <dt className="font-mono text-mono-label uppercase text-ash">{label}</dt>
-              <dd className="mt-1.5 text-body-s text-ink">{value}</dd>
+              <dd className="mt-2 text-body-s text-ink">{value}</dd>
             </div>
           ))}
         </dl>

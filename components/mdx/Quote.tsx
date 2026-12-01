@@ -7,7 +7,7 @@ type QuoteProps = {
 
 export function Quote({ children, attribution }: QuoteProps) {
   return (
-    <blockquote className="my-12 border-l-[1.5px] border-signal py-1 pl-6 md:my-16" data-mdx-quote="">
+    <blockquote className="my-12 border-l-[1px] border-signal py-1 pl-6 md:my-16" data-mdx-quote="">
       {/* children arrives pre-wrapped in <p> by the MDX paragraph component —
           a div here (not <p>) avoids nesting <p> in <p>. hanging-punctuation
           pulls a leading quote mark outside the text block on supporting

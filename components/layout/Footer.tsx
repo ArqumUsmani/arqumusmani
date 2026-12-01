@@ -8,7 +8,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t-[1.5px] border-mist">
+    <footer className="relative overflow-hidden border-t-[1px] border-mist">
       <Container className="grid gap-10 py-14 md:grid-cols-12 md:py-16">
         <div className="md:col-span-5">
           <p className="font-display text-display-m text-ink">
@@ -78,8 +78,8 @@ export function Footer() {
         </p>
       </div>
 
-      <Container className="flex flex-wrap items-center justify-between gap-3 border-t-[1.5px] border-mist py-5">
-        <div className="flex items-center gap-5">
+      <Container className="flex flex-wrap items-center justify-between gap-4 border-t-[1px] border-mist py-6">
+        <div className="flex items-center gap-6">
           <p className="font-mono text-mono-label uppercase text-ash">© {year}</p>
           <Link href="/privacy" className="font-mono text-mono-label uppercase text-ash transition-colors hover:text-ink">
             Privacy

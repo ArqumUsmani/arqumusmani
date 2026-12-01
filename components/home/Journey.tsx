@@ -43,7 +43,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
   const current = ENTRIES[active];
 
   return (
-    <section id="journey" className="relative border-t-[1.5px] border-mist py-24 md:py-32">
+    <section id="journey" className="relative border-t-[1px] border-mist py-24 md:py-32">
       <Container>
         <SectionHeading
           index="03"
@@ -83,11 +83,11 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   exit={{ opacity: 0 }}
                   transition={{ duration: reduceMotion ? 0 : 0.35 }}
                 >
-                  <p className="mt-4 max-w-[20ch] font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.02em] text-ink">{current.chapter}</p>
+                  <p className="mt-4 max-w-[20ch] font-display text-[1.75rem] font-medium leading-8 tracking-[-0.02em] text-ink">{current.chapter}</p>
                   <p className="mt-2 font-mono text-mono-label uppercase text-ash">{current.org}</p>
                 </motion.div>
               </AnimatePresence>
-              <div className="mt-8 flex gap-1.5" aria-hidden="true">
+              <div className="mt-8 flex gap-2" aria-hidden="true">
                 {ENTRIES.map((entry, i) => (
                   <span key={entry.id} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= active ? "bg-signal" : "bg-mist")} />
                 ))}
@@ -97,25 +97,25 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
 
           {/* Timeline */}
           <ol ref={listRef} className="relative lg:col-span-8">
-            <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 w-[1.5px] bg-mist" />
-            <motion.span aria-hidden="true" style={{ scaleY: reduceMotion ? 1 : fill }} className="absolute bottom-0 left-[7px] top-2 w-[1.5px] origin-top bg-signal" />
+            <span aria-hidden="true" className="absolute bottom-0 left-[calc(0.5rem-0.5px)] top-2 w-[1px] bg-mist" />
+            <motion.span aria-hidden="true" style={{ scaleY: reduceMotion ? 1 : fill }} className="absolute bottom-0 left-[calc(0.5rem-0.5px)] top-2 w-[1px] origin-top bg-signal" />
 
             {ENTRIES.map((entry, i) => (
-              <li key={entry.id} data-entry={i} className={cn("relative pb-16 last:pb-0 md:pb-20", entry.track === "parallel" ? "pl-14 md:pl-24" : "pl-10 md:pl-14")}>
+              <li key={entry.id} data-entry={i} className={cn("relative pb-16 last:pb-0 md:pb-20", entry.track === "parallel" ? "pl-18 md:pl-30" : "pl-10 md:pl-14")}>
                 {entry.track === "parallel" ? (
-                  <span aria-hidden="true" className="absolute left-[7px] top-3 h-8 w-9 rounded-bl-2xl border-b-[1.5px] border-l-[1.5px] border-mist md:w-[4.25rem]" />
+                  <span aria-hidden="true" className="absolute left-[calc(0.5rem-0.5px)] top-0 h-[calc(2rem+0.5px)] w-[calc(2.5rem+0.5px)] rounded-bl-2xl border-b-[1px] border-l-[1px] border-mist md:w-[calc(3.5rem+0.5px)]" />
                 ) : null}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute top-2 h-[15px] w-[15px] rounded-full border-2 transition-colors duration-500",
-                    entry.track === "parallel" ? "left-[2.75rem] top-[2.15rem] md:left-[4.6rem]" : "left-0",
+                    "absolute top-0 size-4 rounded-full border-2 transition-colors duration-500",
+                    entry.track === "parallel" ? "left-12 top-6 md:left-16" : "left-0",
                     i <= active ? "border-signal bg-signal" : "border-mist bg-paper",
                   )}
                 />
 
                 <div className={cn(entry.track === "parallel" && "pt-6")}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     <p className="font-mono text-mono-label uppercase text-ash">{formatCareerPeriod(entry)}</p>
                     {entry.track === "parallel" && (
                       <span className="pill-6 pill-border inline-flex items-center border-mist font-mono text-[10px] uppercase tracking-[0.1em] text-ash">In parallel</span>
@@ -125,12 +125,12 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                     )}
                   </div>
                   <p className="mt-4 font-display text-body-l text-graphite lg:hidden">{entry.chapter}</p>
-                  <h3 className="mt-1 font-display text-display-m text-ink lg:mt-3">{entry.org}</h3>
+                  <h3 className="mt-1 font-display text-display-m text-ink lg:mt-2">{entry.org}</h3>
                   <p className="mt-1 text-body text-graphite">{entry.role}</p>
                   <p className="mt-4 max-w-[60ch] text-body-s text-graphite">{entry.summary}</p>
 
                   {(entry.clients || entry.products) && (
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label={entry.clients ? "Clients" : "Products"}>
+                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={entry.clients ? "Clients" : "Products"}>
                       {(entry.clients ?? entry.products)!.map((name) => (
                         <li key={name} className="pill-8 pill-border inline-flex items-center border-mist bg-fog font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
                           {name}
@@ -141,8 +141,8 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
 
                   <ul className="mt-6 space-y-2">
                     {entry.highlights.map((highlight) => (
-                      <li key={highlight} className="flex gap-3 text-body-s text-graphite">
-                        <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-signal" />
+                      <li key={highlight} className="relative pl-4 text-body-s text-graphite">
+                        <span aria-hidden="true" className="absolute left-0 top-[calc(0.75rem-2px)] h-1 w-1 rounded-full bg-signal" />
                         {highlight}
                       </li>
                     ))}

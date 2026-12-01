@@ -101,7 +101,7 @@ export function Cursor() {
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
     >
       {label && <span>{label}</span>}
-      {hovering && !label && <span className="absolute inset-0 rounded-full border-[1.5px] border-signal" />}
+      {hovering && !label && <span className="absolute inset-0 rounded-full border-[1px] border-signal" />}
     </motion.div>
   );
 }

@@ -10,7 +10,7 @@ import { contactSchema, ENGAGEMENT_TYPES, type ContactFormValues } from "@/lib/c
 // No outline-none: the global :focus-visible ring must never be suppressed.
 // The border-ink shift is additive feedback, not a replacement for it.
 const inputClassName =
-  "w-full border-[1.5px] border-mist bg-paper px-4 py-3 text-body text-ink transition-colors duration-150 focus:border-ink";
+  "w-full border-[1px] border-mist bg-paper px-4 py-[calc(0.875rem-1px)] text-body text-ink transition-colors duration-150 focus:border-ink";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -91,15 +91,15 @@ export function ContactForm() {
       </div>
 
       <div>
-        <MonoLabel as="span" className="mb-3 block">
+        <MonoLabel as="span" className="mb-2 block">
           Engagement type
         </MonoLabel>
-        <div className="flex flex-wrap gap-3" role="radiogroup" aria-label="Engagement type">
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Engagement type">
           {ENGAGEMENT_TYPES.map((type) => (
             <label
               key={type}
               className={cn(
-                "pill-9 pill-border inline-flex cursor-pointer items-center font-mono text-mono-label uppercase transition-colors duration-150",
+                "pill-10 pill-border inline-flex cursor-pointer items-center font-mono text-mono-label uppercase transition-colors duration-150",
                 "border-mist text-graphite has-[:checked]:border-signal has-[:checked]:bg-signal has-[:checked]:text-paper",
                 // The real <input> is sr-only, so the global :focus-visible
                 // ring lands on a clipped 1px box. Mirror it onto the label.

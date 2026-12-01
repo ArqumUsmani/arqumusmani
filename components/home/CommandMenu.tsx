@@ -93,7 +93,7 @@ export function CommandMenu() {
             exit={{ y: reduceMotion ? 0 : 8, scale: reduceMotion ? 1 : 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog shadow-[0_40px_80px_-20px_rgb(17_17_17/0.35)]"
+            className="w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] border-[1px] border-mist bg-fog shadow-[0_40px_80px_-20px_rgb(17_17_17/0.35)]"
           >
             <input
               ref={input}
@@ -117,22 +117,22 @@ export function CommandMenu() {
               placeholder="Jump to a section or action…"
               aria-label="Search sections and actions"
               aria-controls="cmdk-list"
-              className="w-full border-b-[1.5px] border-mist bg-transparent px-5 py-4 text-body text-ink outline-none placeholder:text-ash"
+              className="w-full border-b-[1px] border-mist h-14 bg-transparent px-4 text-body text-ink outline-none placeholder:text-ash"
             />
             <ul id="cmdk-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
-              {filtered.length === 0 && <li className="px-3 py-6 text-center text-body-s text-ash">No matches</li>}
+              {filtered.length === 0 && <li className="px-2 py-6 text-center text-body-s text-ash">No matches</li>}
               {filtered.map((command, i) => {
                 const header = command.group !== lastGroup ? command.group : null;
                 lastGroup = command.group;
                 return (
                   <li key={command.id} role="option" aria-selected={i === cursor}>
-                    {header && <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">{header}</p>}
+                    {header && <p className="px-2 pb-1 pt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">{header}</p>}
                     <button
                       type="button"
                       onMouseEnter={() => setCursor(i)}
                       onClick={() => runAt(i)}
                       className={cn(
-                        "flex w-full items-center justify-between rounded-[calc(var(--radius-xl)_-_0.5rem_-_1.5px)] px-3 py-2.5 text-left text-body-s transition-colors active:!scale-100",
+                        "flex w-full items-center justify-between rounded-[calc(var(--radius-xl)_-_0.5rem_-_1px)] px-2 py-2 text-left text-body-s transition-colors active:!scale-100",
                         i === cursor ? "bg-signal text-paper" : "text-graphite",
                       )}
                     >
@@ -143,7 +143,7 @@ export function CommandMenu() {
                 );
               })}
             </ul>
-            <p className="flex justify-between border-t-[1.5px] border-mist px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
+            <p className="flex justify-between border-t-[1px] h-10 items-center border-mist px-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
               <span>↑↓ navigate · ↵ select</span>
               <span>esc to close</span>
             </p>

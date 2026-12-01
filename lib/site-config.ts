@@ -28,6 +28,18 @@ export const SITE_CONFIG = {
     behance: "https://www.behance.net/arqumusmani",
     dribbble: "https://dribbble.com/arqumusmani",
     instagram: "https://www.instagram.com/arqum.usmani/",
+    github: "https://github.com/ArqumUsmani",
+  },
+  /**
+   * "Recent projects" reads this account's public repos (lib/github.ts). A
+   * repo shows up once it has a Website set in its About panel, or the
+   * `portfolio` topic; the `portfolio-hide` topic keeps one off the site.
+   */
+  github: {
+    user: "ArqumUsmani",
+    siteRepo: "arqumusmani",
+    showTopic: "portfolio",
+    hideTopic: "portfolio-hide",
   },
   availability: "Open to remote · Senior / Lead · USD",
   features: {
@@ -48,4 +60,5 @@ export const SOCIAL_LINKS = [
   { label: "Behance", href: SITE_CONFIG.social.behance },
   { label: "Dribbble", href: SITE_CONFIG.social.dribbble },
   { label: "Instagram", href: SITE_CONFIG.social.instagram },
+  { label: "GitHub", href: SITE_CONFIG.social.github },
 ].filter((link) => link.href);

@@ -75,7 +75,7 @@ export function Button({
   const isFile = /^\/[^#?]*\.[a-z0-9]{2,5}([?#]|$)/i.test(href);
   const isExternal = external ?? (Boolean(download) || isFile || /^(https?:|mailto:|tel:)/.test(href));
   const classes = cn(
-    "group relative inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full font-mono [--pill-icon:14px] uppercase tracking-[0.08em] transition-colors duration-300",
+    "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-mono [--pill-icon:14px] uppercase tracking-[0.08em] transition-colors duration-300",
     VARIANTS[variant],
     variant !== "quiet" && SIZES[size],
     variant !== "quiet" && icon !== "none" && "pill-icon-end",

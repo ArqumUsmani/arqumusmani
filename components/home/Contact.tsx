@@ -5,14 +5,14 @@ import { CopyEmail } from "@/components/home/CopyEmail";
 import { PeacockEye } from "@/components/art/PeacockEye";
 import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 
-export function Contact() {
+export function Contact({ index }: { index: string }) {
   return (
-    <section id="contact" className="relative overflow-hidden border-t-[1.5px] border-mist py-24 md:py-32">
+    <section id="contact" className="relative overflow-hidden border-t-[1px] border-mist py-24 md:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[40vw] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/10 blur-[120px]" />
       <Container className="relative text-center">
         <Reveal>
           <p className="font-mono text-mono-label uppercase text-ash">
-            <span className="text-signal">(06)</span> &nbsp;Contact
+            <span className="text-signal">({index})</span> &nbsp;Contact
           </p>
         </Reveal>
         <Reveal index={1}>
@@ -25,7 +25,7 @@ export function Contact() {
           <p className="mx-auto mt-6 max-w-[44ch] text-body text-graphite">Open to remote senior and lead roles, and a few freelance projects. I usually reply within two business days.</p>
         </Reveal>
 
-        <Reveal index={3} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <Reveal index={3} className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Button href={bookingHref()} size="lg" magnetic event="cta_book_call" icon="arrow-up-right">
             Book a 20-min call
           </Button>
@@ -43,7 +43,7 @@ export function Contact() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="pill-9 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist bg-fog font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
+                  className="pill-10 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist bg-fog font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
                 >
                   {link.label} <span aria-hidden="true">↗</span>
                 </a>
@@ -52,7 +52,7 @@ export function Contact() {
             <li>
               <a
                 href="/contact"
-                className="pill-9 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist bg-fog font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
+                className="pill-10 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist bg-fog font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
               >
                 Send a brief <span aria-hidden="true">→</span>
               </a>

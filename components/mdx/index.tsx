@@ -20,13 +20,13 @@ export const proseComponents: MDXComponents = {
   ),
   p: (props) => <p className="max-w-[68ch] text-body text-graphite [&+&]:mt-6" {...props} />,
   ul: (props) => (
-    <ul className="mt-6 max-w-[68ch] list-none space-y-3" {...props} />
+    <ul className="mt-6 max-w-[68ch] list-none space-y-2" {...props} />
   ),
   ol: (props) => (
-    <ol className="mt-6 max-w-[68ch] list-none space-y-3" {...props} />
+    <ol className="mt-6 max-w-[68ch] list-none space-y-2" {...props} />
   ),
   li: (props) => (
-    <li className="relative pl-5 text-body text-graphite before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-signal" {...props} />
+    <li className="relative pl-4 text-body text-graphite before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-signal" {...props} />
   ),
   a: (props) => (
     <a
