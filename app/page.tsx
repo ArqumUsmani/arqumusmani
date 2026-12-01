@@ -7,16 +7,27 @@ import { Journey } from "@/components/home/Journey";
 import { WorkGrid } from "@/components/home/WorkGrid";
 import { Interests } from "@/components/home/Interests";
 import { Contact } from "@/components/home/Contact";
+import { RecentProjects } from "@/components/home/RecentProjects";
+import { Testimonials } from "@/components/home/Testimonials";
 import { CommandMenu } from "@/components/home/CommandMenu";
 import { JsonLd } from "@/components/JsonLd";
 import { personJsonLd } from "@/lib/json-ld";
 import { getAllProjects } from "@/lib/content/projects";
+import { getGithubProjects } from "@/lib/github";
+import { TESTIMONIALS } from "@/lib/testimonials";
 import { EXPERIENCE_YEARS } from "@/lib/site-config";
 
 export default async function HomePage() {
   const projects = await getAllProjects();
   const flagships = projects.filter((p) => p.flagship);
   const caseTitles = Object.fromEntries(flagships.map((p) => [p.id, p.title]));
+  // Sites already featured above are not repeated in Recent projects.
+  const github = await getGithubProjects(flagships.flatMap((p) => (p.liveUrl ? [p.liveUrl] : [])));
+
+  // Sections after Work are numbered in order; Testimonials only counts once it renders.
+  let n = 4;
+  const next = () => String(++n).padStart(2, "0");
+  const idx = { projects: next(), beyond: next(), testimonials: TESTIMONIALS.length ? next() : "", contact: next() };
 
   return (
     <>
@@ -53,8 +64,10 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <Interests />
-      <Contact />
+      <RecentProjects projects={github} index={idx.projects} />
+      <Interests index={idx.beyond} />
+      <Testimonials index={idx.testimonials} />
+      <Contact index={idx.contact} />
     </>
   );
 }

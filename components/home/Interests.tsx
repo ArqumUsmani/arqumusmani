@@ -14,7 +14,7 @@ import { cn } from "@/lib/cn";
  * pointer and plays a flourish on hover. Click / tap / Enter flips the tile
  * to the photo.
  */
-export function Interests() {
+export function Interests({ index }: { index: string }) {
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -22,7 +22,7 @@ export function Interests() {
     <section id="beyond" className="relative border-t-[1px] border-mist py-24 md:py-32">
       <Container>
         <SectionHeading
-          index="05"
+          index={index}
           eyebrow="Beyond the screen"
           title={
             <>

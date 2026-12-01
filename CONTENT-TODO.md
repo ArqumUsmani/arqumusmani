@@ -10,6 +10,16 @@ The site is complete and builds without these. Each item below swaps a safe defa
 | **Internship details**: role + dates for Jetnetix and Edge On Solutions | `data/career.ts` → entry `internships` (`role`, `start`, `end`) | Shows "Early career" with a generic role |
 | **Real metrics** you can stand behind (e.g. "% fewer clicks" on Enwage) | `content/work/<slug>.mdx` → `outcomes:` list (value + label) | Removed; case studies use qualitative impact only |
 | **Updated résumé** | Replace `public/resume.pdf` | Existing PDF from the old site |
+| **LinkedIn recommendations** (Testimonials) | LinkedIn → Settings & Privacy → Data privacy → **Get a copy of your data** → tick **Recommendations** → Request archive. Unzip the email download, then run `node scripts/import-linkedin-recommendations.mjs path/to/Recommendations_Received.csv` and push. Re-run whenever you get new ones. Optional by hand in `data/testimonials.json`: `linkedin` (their profile URL), `relationship` ("Managed Arqum directly"), `featured: true`, `hidden: true` | The Kind words section stays hidden until the file has an entry |
+
+## Recent projects (automatic, from GitHub)
+
+Nothing to do per project. A **public** repo appears in Recent projects (newest first, up to 6) once its **About → Website** is set. GitHub re-checks every 15 minutes.
+
+- **Title and description:** write the repo's About description as `Title — what it is` (an em dash or `|` between them). With no separator, the whole description is the blurb and the title is the repo name, tidied (`Laundry-Co` → "Laundry Co").
+- **No website but want it shown?** Add the topic `portfolio`. **Hide one?** Add the topic `portfolio-hide`. Forks, archived repos and this site's own repo are skipped.
+- **Optional:** set `GITHUB_TOKEN` in Vercel env vars (a fine-grained token with *no* permissions; public read only) to lift GitHub's 60-requests-an-hour limit. Without it, a rate-limited refresh just keeps the last good list.
+- Right now `Laundry-Co` and `Waffiq-Superstores` show, without descriptions; add them in each repo's About panel. `techventics` will appear once its Website is set.
 
 ## Visuals
 

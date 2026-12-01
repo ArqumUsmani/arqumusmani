@@ -5,14 +5,14 @@ import { CopyEmail } from "@/components/home/CopyEmail";
 import { PeacockEye } from "@/components/art/PeacockEye";
 import { SITE_CONFIG, SOCIAL_LINKS, bookingHref } from "@/lib/site-config";
 
-export function Contact() {
+export function Contact({ index }: { index: string }) {
   return (
     <section id="contact" className="relative overflow-hidden border-t-[1px] border-mist py-24 md:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[40vw] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/10 blur-[120px]" />
       <Container className="relative text-center">
         <Reveal>
           <p className="font-mono text-mono-label uppercase text-ash">
-            <span className="text-signal">(06)</span> &nbsp;Contact
+            <span className="text-signal">({index})</span> &nbsp;Contact
           </p>
         </Reveal>
         <Reveal index={1}>
