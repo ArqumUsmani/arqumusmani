@@ -72,7 +72,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 font-mono text-mono-label uppercase text-graphite transition-colors duration-200 hover:bg-fog hover:text-ink"
+              className="pill-8 inline-flex items-center font-mono text-mono-label uppercase text-graphite transition-colors duration-200 hover:bg-fog hover:text-ink"
             >
               {item.label}
             </Link>
@@ -80,7 +80,7 @@ export function Header() {
         </nav>
 
         <div className={cn("hidden transition-opacity duration-300 md:block", showCta ? "opacity-100" : "pointer-events-none opacity-0")} inert={!showCta}>
-          <Button href={bookingHref()} event="cta_book_call" icon="arrow-up-right" className="h-12! px-5!">
+          <Button href={bookingHref()} event="cta_book_call" icon="arrow-up-right">
             Book a call
           </Button>
         </div>
@@ -91,7 +91,7 @@ export function Header() {
           onClick={() => setMenuOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
-          className="grid h-11 place-items-center rounded-full bg-ink px-4 font-mono text-mono-label uppercase text-paper md:hidden"
+          className="pill-11 grid place-items-center bg-ink font-mono text-mono-label uppercase text-paper md:hidden"
         >
           Menu
         </button>

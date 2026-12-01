@@ -22,7 +22,7 @@ export function MoreWork({ projects }: { projects: ProjectSummary[] }) {
             aria-pressed={active === domain}
             onClick={() => setActive(domain)}
             className={cn(
-              "rounded-full border-[1.5px] px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-200",
+              "pill-9 pill-border inline-flex items-center font-mono text-mono-label uppercase transition-colors duration-200",
               active === domain ? "border-signal bg-signal text-paper" : "border-mist text-graphite hover:border-ink hover:text-ink",
             )}
           >

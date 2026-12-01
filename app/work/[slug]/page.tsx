@@ -58,7 +58,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               <span className="text-signal">{fm.domain}</span>
               <span className="h-[1.5px] w-6 bg-mist" aria-hidden="true" />
               {fm.client}
-              {fm.nda && <span className="rounded-full border-[1.5px] border-mist px-2.5 py-1 text-[10px]">NDA</span>}
+              {fm.nda && <span className="pill-6 pill-border inline-flex items-center border-mist text-[10px]">NDA</span>}
             </p>
           </Reveal>
           {/* Not wrapped in Reveal: it's the LCP element on a direct visit. */}
@@ -112,7 +112,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
               <p className="font-mono text-mono-label uppercase text-ash md:col-span-4">Scope & stack</p>
               <ul className="flex flex-wrap gap-2 md:col-span-8">
                 {fm.stack.map((item) => (
-                  <li key={item} className="rounded-full border-[1.5px] border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
+                  <li key={item} className="pill-8 pill-border inline-flex items-center border-mist bg-fog font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
                     {item}
                   </li>
                 ))}

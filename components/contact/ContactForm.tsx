@@ -99,7 +99,7 @@ export function ContactForm() {
             <label
               key={type}
               className={cn(
-                "cursor-pointer rounded-full border-[1.5px] px-4 py-2 font-mono text-mono-label uppercase transition-colors duration-150",
+                "pill-9 pill-border inline-flex cursor-pointer items-center font-mono text-mono-label uppercase transition-colors duration-150",
                 "border-mist text-graphite has-[:checked]:border-signal has-[:checked]:bg-signal has-[:checked]:text-paper",
                 // The real <input> is sr-only, so the global :focus-visible
                 // ring lands on a clipped 1px box. Mirror it onto the label.
@@ -141,7 +141,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center rounded-full justify-center bg-signal px-7 py-4 font-mono text-mono-label uppercase text-paper transition-colors duration-150 hover:bg-ink disabled:opacity-50"
+          className="pill-12 inline-flex items-center justify-center bg-signal font-mono text-mono-label uppercase text-paper transition-colors duration-150 hover:bg-ink disabled:opacity-50"
         >
           {isSubmitting ? "Sending…" : "Send message"}
         </button>

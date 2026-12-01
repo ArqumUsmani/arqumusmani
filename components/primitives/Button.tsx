@@ -27,13 +27,13 @@ type ButtonProps = {
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-signal text-paper hover:bg-ink",
-  ghost: "border-[1.5px] border-mist text-ink hover:border-ink hover:bg-ink hover:text-paper",
+  ghost: "pill-border border-mist text-ink hover:border-ink hover:bg-ink hover:text-paper",
   quiet: "text-graphite hover:text-ink",
 };
 
 const SIZES: Record<Size, string> = {
-  md: "h-12 px-6 text-mono-label",
-  lg: "h-14 px-7 text-mono-label md:h-16 md:px-9",
+  md: "pill-12 text-mono-label",
+  lg: "pill-14 text-mono-label md:pill-16",
 };
 
 function Icon({ kind }: { kind: NonNullable<ButtonProps["icon"]> }) {
@@ -75,9 +75,10 @@ export function Button({
   const isFile = /^\/[^#?]*\.[a-z0-9]{2,5}([?#]|$)/i.test(href);
   const isExternal = external ?? (Boolean(download) || isFile || /^(https?:|mailto:|tel:)/.test(href));
   const classes = cn(
-    "group relative inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full font-mono uppercase tracking-[0.08em] transition-colors duration-300",
+    "group relative inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full font-mono [--pill-icon:14px] uppercase tracking-[0.08em] transition-colors duration-300",
     VARIANTS[variant],
     variant !== "quiet" && SIZES[size],
+    variant !== "quiet" && icon !== "none" && "pill-icon-end",
     className,
   );
 

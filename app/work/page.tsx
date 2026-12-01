@@ -51,7 +51,7 @@ export default async function WorkPage() {
                       />
                     )}
                     {/* Concentric with the card corner: inset = (24 - 1.5 border) - 14 badge radius. */}
-                    <span className="absolute left-[8.5px] top-[8.5px] flex h-7 items-center rounded-full bg-paper/80 px-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
+                    <span className="absolute left-[8.5px] top-[8.5px] pill-7 flex items-center bg-paper/80 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
                       {project.domain}
                     </span>
                   </div>

@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Cursor />
         <a
           href="#main-content"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-signal px-5 py-3 font-mono text-mono-label uppercase text-paper transition-transform duration-300 focus-visible:translate-y-0"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 pill-11 inline-flex items-center bg-signal font-mono text-mono-label uppercase text-paper transition-transform duration-300 focus-visible:translate-y-0"
         >
           Skip to content
         </a>

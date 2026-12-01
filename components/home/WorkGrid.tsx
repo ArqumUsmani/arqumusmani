@@ -23,7 +23,7 @@ export function WorkGrid({ projects }: { projects: ProjectSummary[] }) {
                   />
                 )}
                 {/* Concentric with the card corner: inset = (24 - 1.5 border) - 14 badge radius. */}
-                <span className="absolute left-[8.5px] top-[8.5px] flex h-7 items-center rounded-full bg-paper/90 px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink">
+                <span className="absolute left-[8.5px] top-[8.5px] pill-7 flex items-center bg-paper/90 font-mono text-[11px] uppercase tracking-[0.06em] text-ink">
                   {project.nda ? "NDA" : "Live"}
                 </span>
               </div>
