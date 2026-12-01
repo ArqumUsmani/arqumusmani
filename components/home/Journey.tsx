@@ -118,10 +118,10 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="font-mono text-mono-label uppercase text-ash">{formatCareerPeriod(entry)}</p>
                     {entry.track === "parallel" && (
-                      <span className="rounded-full border-[1.5px] border-mist px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">In parallel</span>
+                      <span className="pill-6 pill-border inline-flex items-center border-mist font-mono text-[10px] uppercase tracking-[0.1em] text-ash">In parallel</span>
                     )}
                     {entry.end === "Present" && entry.kind === "full-time" && (
-                      <span className="rounded-full bg-signal px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">Current</span>
+                      <span className="pill-6 inline-flex items-center bg-signal font-mono text-[10px] uppercase tracking-[0.1em] text-paper">Current</span>
                     )}
                   </div>
                   <p className="mt-4 font-display text-body-l text-graphite lg:hidden">{entry.chapter}</p>
@@ -132,7 +132,7 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   {(entry.clients || entry.products) && (
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label={entry.clients ? "Clients" : "Products"}>
                       {(entry.clients ?? entry.products)!.map((name) => (
-                        <li key={name} className="rounded-full border-[1.5px] border-mist bg-fog px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+                        <li key={name} className="pill-8 pill-border inline-flex items-center border-mist bg-fog font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
                           {name}
                         </li>
                       ))}

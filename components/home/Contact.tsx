@@ -43,7 +43,7 @@ export function Contact() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-mist bg-fog px-4 py-2 font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
+                  className="pill-9 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist bg-fog font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
                 >
                   {link.label} <span aria-hidden="true">↗</span>
                 </a>
@@ -52,7 +52,7 @@ export function Contact() {
             <li>
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-mist bg-fog px-4 py-2 font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
+                className="pill-9 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist bg-fog font-mono text-mono-label uppercase text-graphite transition-colors hover:border-signal hover:text-signal"
               >
                 Send a brief <span aria-hidden="true">→</span>
               </a>

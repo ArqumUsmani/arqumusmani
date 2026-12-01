@@ -242,6 +242,38 @@ html.has-custom-cursor * {
   border-radius: var(--radius-xl);
 }
 
+/* Pills: buttons, chips and tags with fully round ends. A round end is a
+   half-circle of radius r = h/2, and that changes the padding twice:
+   1. Text: the curve takes room a square end would give. Each corner loses
+      r²(1 − π/4) of area, so the round end is r(1 − π/4) "narrower" over
+      the pill's height. The text side gets the vertical gap plus that:
+      (h − 1lh)/2 + r(1 − π/4).
+   2. Icons: an icon at an end belongs at the centre of its half-circle,
+      concentric with the curve, so that side gets (h − icon)/2.
+   Gaps are measured from the outside edge, so a border is subtracted.
+     pill-12                height in spacing units (responsive: md:pill-16)
+     pill-border            the 1.5px hairline, counted in the padding
+     pill-icon-start | -end that end holds an icon of --pill-icon (1em) */
+@utility pill-* {
+  --pill-h: calc(var(--spacing) * --value(number));
+  --pill-text: calc((var(--pill-h) - 1lh) / 2 + var(--pill-h) / 2 * (1 - pi / 4));
+  --pill-end: calc((var(--pill-h) - var(--pill-icon, 1em)) / 2);
+  height: var(--pill-h);
+  border-radius: calc(infinity * 1px);
+  padding-inline-start: calc(var(--pill-ps, var(--pill-text)) - var(--pill-bw, 0px));
+  padding-inline-end: calc(var(--pill-pe, var(--pill-text)) - var(--pill-bw, 0px));
+}
+@utility pill-border {
+  --pill-bw: 1.5px;
+  border-width: 1.5px;
+}
+@utility pill-icon-start {
+  --pill-ps: var(--pill-end);
+}
+@utility pill-icon-end {
+  --pill-pe: var(--pill-end);
+}
+
 /* 3D flip (interest tiles). */
 .preserve-3d {
   transform-style: preserve-3d;

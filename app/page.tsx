@@ -45,7 +45,7 @@ export default async function HomePage() {
           <div className="mt-14 flex justify-center">
             <Link
               href="/work"
-              className="group inline-flex items-center gap-2 rounded-full border-[1.5px] border-mist px-6 py-3 font-mono text-mono-label uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+              className="group pill-11 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist font-mono text-mono-label uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
             >
               All {projects.length} projects <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </Link>

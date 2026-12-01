@@ -72,7 +72,7 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
             <button
               type="button"
               onClick={onClose}
-              className="grid h-10 place-items-center rounded-full border-[1.5px] border-mist px-4 font-mono text-mono-label uppercase"
+              className="pill-10 pill-border grid place-items-center border-mist font-mono text-mono-label uppercase"
             >
               Close
             </button>

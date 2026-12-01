@@ -34,7 +34,7 @@ export function Capabilities() {
                 <p className="mt-3 text-body-s text-graphite">{cap.lead}</p>
                 <ul className="mt-auto flex flex-wrap gap-2 pt-8">
                   {cap.tags.map((tag) => (
-                    <li key={tag} className="rounded-full bg-paper px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-graphite">
+                    <li key={tag} className="pill-7 inline-flex items-center bg-paper font-mono text-[11px] uppercase tracking-[0.06em] text-graphite">
                       {tag}
                     </li>
                   ))}
