@@ -31,8 +31,8 @@ export function Hero({ years }: { years: number }) {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,32rem)_1fr] lg:gap-8">
           {/* Left: role */}
           <div className="hero-in order-3 text-center lg:order-1 lg:text-left" style={{ animationDelay: "0.25s" }}>
-            <span aria-hidden="true" className="mx-auto block h-[1.5px] w-14 bg-ink lg:mx-0" />
-            <p className="mt-5 font-display text-[clamp(1.5rem,2.1vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+            <span aria-hidden="true" className="mx-auto block h-[1px] w-14 bg-ink lg:mx-0" />
+            <p className="mt-4 font-display text-[clamp(1.5rem,2.1vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
               Product Designer
               <br />
               <span className="text-ash">&amp;</span> UI Engineer
@@ -63,14 +63,14 @@ export function Hero({ years }: { years: number }) {
               Hi, I&rsquo;m Arqum. I design <span className="text-ink">and build</span> calm, simple products out of complex enterprise, healthcare
               and industrial workflows.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 font-mono text-mono-label uppercase text-ink">
+            <p className="mt-4 inline-flex items-center gap-2 font-mono text-mono-label uppercase text-ink">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
               </span>
               {SITE_CONFIG.availability}
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <div className="mt-6 flex flex-wrap justify-center gap-4 lg:justify-start">
               <Button href={bookingHref()} magnetic event="cta_book_call" icon="arrow-up-right">
                 Book a call
               </Button>
@@ -84,7 +84,7 @@ export function Hero({ years }: { years: number }) {
         {/* Tools strip */}
         <ul
           aria-label="Tools I work with"
-          className="hero-in mx-auto mt-10 flex max-w-[60rem] flex-wrap items-center justify-center gap-x-8 gap-y-3 pb-14 md:mt-12 md:pb-20"
+          className="hero-in mx-auto mt-10 flex max-w-[60rem] flex-wrap items-center justify-center gap-x-8 gap-y-4 pb-14 md:mt-12 md:pb-20"
           style={{ animationDelay: "0.5s" }}
         >
           {TOOLS.slice(0, 8).map((tool) => (
@@ -132,7 +132,7 @@ function HeroFigure() {
       <motion.div
         aria-hidden="true"
         style={{ x: shiftX }}
-        className="absolute left-1/2 top-[38%] aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-signal/30"
+        className="absolute left-1/2 top-[38%] aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-signal/30"
       />
 
       <motion.div

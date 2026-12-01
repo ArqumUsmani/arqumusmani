@@ -27,7 +27,7 @@ export default async function HomePage() {
       <Capabilities />
       <Journey caseTitles={caseTitles} />
 
-      <section id="work" className="relative border-t-[1.5px] border-mist py-24 md:py-32">
+      <section id="work" className="relative border-t-[1px] border-mist py-24 md:py-32">
         <Container>
           <SectionHeading
             index="04"
@@ -45,7 +45,7 @@ export default async function HomePage() {
           <div className="mt-14 flex justify-center">
             <Link
               href="/work"
-              className="group pill-11 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist font-mono text-mono-label uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+              className="group pill-12 pill-border pill-icon-end [--pill-icon:0.6em] inline-flex items-center gap-2 border-mist font-mono text-mono-label uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
             >
               All {projects.length} projects <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </Link>

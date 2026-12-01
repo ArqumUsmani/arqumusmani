@@ -12,7 +12,7 @@ type FigureProps = {
 export function Figure({ src, alt, width, height, caption }: FigureProps) {
   return (
     <figure className="my-12 md:my-16" data-mdx-figure="">
-      <div className="border-[1.5px] border-mist bg-fog">
+      <div className="border-[1px] border-mist bg-fog">
         <Image
           src={src}
           alt={alt}
@@ -23,7 +23,7 @@ export function Figure({ src, alt, width, height, caption }: FigureProps) {
         />
       </div>
       {caption && (
-        <figcaption className="mt-3">
+        <figcaption className="mt-2">
           <MonoLabel as="p">{caption}</MonoLabel>
         </figcaption>
       )}

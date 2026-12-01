@@ -69,7 +69,7 @@ export default function PrivacyPage() {
             see which work resonates — nothing is sold, and there is no advertising or
             cross-site ad tracking on this site.
           </p>
-          <p className="mt-3 text-body-s text-ash">Last updated: {LAST_UPDATED}</p>
+          <p className="mt-4 text-body-s text-ash">Last updated: {LAST_UPDATED}</p>
         </Reveal>
 
         <Rule className="my-12 md:my-16" />

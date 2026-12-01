@@ -54,9 +54,9 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
       <section className="pt-32 md:pt-44">
         <Container>
           <Reveal inView={false}>
-            <p className="mb-6 flex flex-wrap items-center gap-3 font-mono text-mono-label uppercase text-ash">
+            <p className="mb-6 flex flex-wrap items-center gap-4 font-mono text-mono-label uppercase text-ash">
               <span className="text-signal">{fm.domain}</span>
-              <span className="h-[1.5px] w-6 bg-mist" aria-hidden="true" />
+              <span className="h-[1px] w-6 bg-mist" aria-hidden="true" />
               {fm.client}
               {fm.nda && <span className="pill-6 pill-border inline-flex items-center border-mist text-[10px]">NDA</span>}
             </p>
@@ -66,7 +66,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           <Reveal inView={false} index={1}>
             <p className="mt-6 max-w-[60ch] text-body-l text-graphite">{fm.thesis}</p>
           </Reveal>
-          <Reveal inView={false} index={2} className="mt-8 flex flex-wrap items-center gap-3">
+          <Reveal inView={false} index={2} className="mt-8 flex flex-wrap items-center gap-4">
             {fm.liveUrl ? (
               <Button href={fm.liveUrl} event="case_live_link" icon="arrow-up-right">
                 See it live
@@ -81,7 +81,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
         </Container>
 
         <Container className="mt-12 md:mt-16">
-          <div className="overflow-hidden rounded-[var(--radius-2xl)] border-[1.5px] border-mist bg-fog">
+          <div className="overflow-hidden rounded-[var(--radius-2xl)] border-[1px] border-mist bg-fog">
             <Image src={fm.cover} alt={`Illustration for ${fm.title}`} width={1600} height={1000} priority unoptimized className="h-auto w-full" />
           </div>
         </Container>
@@ -97,8 +97,8 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
             </Reveal>
             <ul className="md:col-span-8">
               {fm.impact.map((item, i) => (
-                <li key={item} className="border-b-[1.5px] border-mist first:border-t-[1.5px]">
-                  <Reveal index={i} className="flex gap-5 py-5">
+                <li key={item} className="border-b-[1px] border-mist first:border-t-[1px]">
+                  <Reveal index={i} className="flex gap-6 py-6">
                     <span className="font-mono text-mono-label text-signal">0{i + 1}</span>
                     <span className="text-body-l text-ink">{item}</span>
                   </Reveal>
@@ -127,7 +127,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           <Container>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8">
               {fm.gallery.map((src, i) => (
-                <div key={src} className="overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog">
+                <div key={src} className="overflow-hidden rounded-[var(--radius-xl)] border-[1px] border-mist bg-fog">
                   <Image src={src} alt={`${fm.title}: image ${i + 1}`} width={1600} height={1000} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full" />
                 </div>
               ))}
@@ -136,7 +136,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
         </section>
       )}
 
-      <section className="border-t-[1.5px] border-mist py-20 md:py-28">
+      <section className="border-t-[1px] border-mist py-20 md:py-28">
         <Container>
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-8 md:col-start-5">
@@ -151,7 +151,7 @@ export default async function WorkCaseStudyPage({ params }: { params: Promise<{ 
           <div className="card-hairline flex flex-col items-start justify-between gap-8 p-8 md:flex-row md:items-center md:p-12">
             <div>
               <p className="font-mono text-mono-label uppercase text-ash">{fm.nda ? "Want the full story?" : "Like what you see?"}</p>
-              <p className="mt-3 max-w-[30ch] font-display text-display-m text-ink">
+              <p className="mt-4 max-w-[30ch] font-display text-display-m text-ink">
                 {fm.nda ? "I'll walk you through the real screens on a call." : "Let's talk about what you're building."}
               </p>
             </div>

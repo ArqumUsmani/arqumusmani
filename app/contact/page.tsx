@@ -39,7 +39,7 @@ export default function ContactPage() {
               <p className="mb-6 font-mono text-mono-label uppercase text-ash">Ways to work together</p>
               <ul className="space-y-6">
                 {ENGAGEMENTS.map((item) => (
-                  <li key={item.id} className="border-l-[1.5px] border-mist pl-5">
+                  <li key={item.id} className="border-l-[1px] border-mist pl-6">
                     <p className="font-display text-body-l font-medium text-ink">{item.title}</p>
                     <p className="mt-1 max-w-[44ch] text-body-s text-graphite">{item.body}</p>
                   </li>
@@ -47,7 +47,7 @@ export default function ContactPage() {
               </ul>
             </Reveal>
 
-            <Reveal index={1} className="border-t-[1.5px] border-mist pt-10">
+            <Reveal index={1} className="border-t-[1px] border-mist pt-10">
               <p className="mb-4 font-mono text-mono-label uppercase text-ash">Direct</p>
               <a href={`mailto:${SITE_CONFIG.email}`} className="text-body-l text-ink underline decoration-mist underline-offset-4 transition-colors hover:decoration-signal">
                 {SITE_CONFIG.email}

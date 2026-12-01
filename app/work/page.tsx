@@ -39,7 +39,7 @@ export default async function WorkPage() {
             <li key={project.id}>
               <Reveal index={i % 2}>
                 <Link href={project.href!} data-cursor="View" className="group block">
-                  <div className="relative overflow-hidden rounded-[var(--radius-xl)] border-[1.5px] border-mist bg-fog">
+                  <div className="relative overflow-hidden rounded-[var(--radius-xl)] border-[1px] border-mist bg-fog">
                     {project.cover && (
                       <Image
                         src={project.cover}
@@ -50,23 +50,23 @@ export default async function WorkPage() {
                         className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-[1.2s] ease-signature group-hover:scale-[1.04]"
                       />
                     )}
-                    {/* Concentric with the card corner: inset = (24 - 1.5 border) - 14 badge radius. */}
-                    <span className="absolute left-[8.5px] top-[8.5px] pill-7 flex items-center bg-paper/80 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
+                    {/* 8px in from the card's outer edge (less its 1px border); 24 - 8 = 16 = the badge's radius, so the corners nest. */}
+                    <span className="absolute left-[calc(0.5rem-1px)] top-[calc(0.5rem-1px)] pill-8 flex items-center bg-paper/80 font-mono text-[11px] uppercase tracking-[0.08em] text-ink backdrop-blur">
                       {project.domain}
                     </span>
                   </div>
-                  <div className="mt-5 flex items-start justify-between gap-6">
+                  <div className="mt-4 flex items-start justify-between gap-6">
                     <div>
                       <h2 className="font-display text-display-m text-ink transition-colors group-hover:text-signal">{project.title}</h2>
                       <p className="mt-2 font-mono text-mono-label uppercase text-ash">
                         {project.client} / {project.period} {project.nda && "/ NDA"}
                       </p>
                     </div>
-                    <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border-[1.5px] border-mist transition-all duration-300 group-hover:-rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
+                    <span aria-hidden="true" className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-full border-[1px] border-mist transition-all duration-300 group-hover:-rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-paper">
                       →
                     </span>
                   </div>
-                  <p className="mt-3 max-w-[60ch] text-body-s text-graphite">{project.summary}</p>
+                  <p className="mt-4 max-w-[60ch] text-body-s text-graphite">{project.summary}</p>
                 </Link>
               </Reveal>
             </li>

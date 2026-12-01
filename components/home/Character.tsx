@@ -213,7 +213,7 @@ export function Character() {
             initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 380, damping: 22 }}
-            className="relative inline-block origin-bottom-left rounded-2xl rounded-bl-md bg-ink px-4 py-2.5 text-body-s font-medium text-paper shadow-[0_12px_30px_-12px_rgb(17_17_17/0.45)]"
+            className="relative inline-block origin-bottom-left rounded-2xl rounded-bl-md bg-ink px-4 py-2 text-body-s font-medium text-paper shadow-[0_12px_30px_-12px_rgb(17_17_17/0.45)]"
           >
             {LINES[say.line]}
           </motion.span>

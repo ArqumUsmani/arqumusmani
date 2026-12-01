@@ -67,12 +67,12 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
           transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE_ENTER }}
           className="pointer-events-auto fixed inset-0 z-[60] flex flex-col bg-paper md:hidden"
         >
-          <div className="flex items-center justify-between px-6 py-5">
+          <div className="flex items-center justify-between px-[calc(1.5rem+1px)] pb-6 pt-[calc(1.5rem+1px)]">
             <span className="font-display text-body font-semibold">{SITE_CONFIG.name}</span>
             <button
               type="button"
               onClick={onClose}
-              className="pill-10 pill-border grid place-items-center border-mist font-mono text-mono-label uppercase"
+              className="pill-12 pill-border grid place-items-center border-mist font-mono text-mono-label uppercase"
             >
               Close
             </button>
@@ -98,7 +98,7 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
             <Button href={bookingHref()} event="cta_book_call" size="lg" className="w-full" icon="arrow-up-right">
               Book a call
             </Button>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
               {SOCIAL_LINKS.map((link) => (
                 <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="font-mono text-mono-label uppercase text-ash">
                   {link.label}

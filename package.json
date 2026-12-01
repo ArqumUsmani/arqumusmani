@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-content.mjs && node scripts/check-dead-links.mjs",
+    "prebuild": "node scripts/check-content.mjs && node scripts/check-dead-links.mjs && node scripts/check-spacing.mjs --strict",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "check:content": "node scripts/check-content.mjs",
-    "check:dead-links": "node scripts/check-dead-links.mjs"
+    "check:dead-links": "node scripts/check-dead-links.mjs",
+    "check:spacing": "node scripts/check-spacing.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",

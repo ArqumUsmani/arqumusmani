@@ -7,7 +7,7 @@ type KeyInsightProps = {
 
 export function KeyInsight({ children, label = "Key insight" }: KeyInsightProps) {
   return (
-    <div className="my-16 border-t-[1.5px] border-signal pt-8 md:my-24 md:pt-10" data-mdx-key-insight="">
+    <div className="my-16 border-t-[1px] border-signal pt-8 md:my-24 md:pt-10" data-mdx-key-insight="">
       <MonoLabel as="p">{label}</MonoLabel>
       {/* children arrives pre-wrapped in <p> by the MDX paragraph component
           (className max-w-[68ch] text-body text-graphite), so this is a div —
