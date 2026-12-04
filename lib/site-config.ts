@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
     showTopic: "portfolio",
     hideTopic: "portfolio-hide",
   },
-  availability: "Open to remote · Senior / Lead · USD",
+  availability: "Open to remote Senior / Lead roles with US teams",
   features: {
     /** Blog is built but not public. Flip to true to launch it. */
     blog: false,

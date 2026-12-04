@@ -13,13 +13,14 @@ domain: "Industrial & IoT"
 year: 2021
 stack: ["PTS controller", "Fuel-level probes", "Dispenser integration", "Web portal", "Tablet UI", "Mobile app"]
 cover: "/work/byco-fuel-automation/cover.svg"
+coverAlt: "Redrawn illustration: three fuel-tank level gauges, one highlighted, beside a portal window with a line chart."
 impact:
   - "Fuel tank data recorded automatically through a PTS system"
   - "Fuel-sensing probes detecting tank levels and anomalies"
   - "Dispensers automated to capture nozzle output and exact meter readings"
   - "One portal where the whole station is tracked"
 featured: true
-order: 2
+order: 3
 ---
 
 ## Context
@@ -34,6 +35,39 @@ We automated the station from end to end:
 - **Fuel-sensing probes** installed in the tanks to measure fuel level and flag anomalies.
 - **Dispensers** automated to detect the fuel leaving each nozzle and capture exact meter readings.
 - **A portal** where everything from every component is tracked in one place.
+
+<Flow
+  label="How the station's data flows"
+  steps={[
+    {
+      "title": "Tanks",
+      "items": [
+        "Fuel-sensing probes measure level and flag anomalies",
+        "A PTS controller records tank data"
+      ]
+    },
+    {
+      "title": "Dispensers",
+      "items": [
+        "Detect the fuel leaving each nozzle",
+        "Capture exact meter readings"
+      ]
+    },
+    {
+      "title": "One portal",
+      "items": [
+        "Every component tracked in one place"
+      ]
+    },
+    {
+      "title": "The right screen",
+      "items": [
+        "Fuelix tablet for station management",
+        "Byco fuel-station mobile app"
+      ]
+    }
+  ]}
+/>
 
 ## My role
 
@@ -52,6 +86,19 @@ Automation only pays off if people trust what they see. The portal's job was to 
 ## Outcome
 
 Manual tank and meter recording was replaced with automated readings, and the station is monitored from a single portal.
+
+<BeforeAfter
+  label="Before and after"
+  before={[
+    "Tank and meter readings read and written down by hand",
+    "Separate readings reconciled manually"
+  ]}
+  after={[
+    "Tank, probe and dispenser data captured automatically",
+    "One portal, one source of truth",
+    "Unusual readings put in front of the operator"
+  ]}
+/>
 
 <Callout label="Under NDA">
 The interface and data are confidential. A full walkthrough of the system architecture and UI is available on a call.

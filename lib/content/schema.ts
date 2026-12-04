@@ -31,6 +31,8 @@ export const workFrontmatterSchema = z.object({
   year: z.number().int(),
   stack: z.array(z.string()).default([]),
   cover: z.string().min(1),
+  /** What the cover shows, for screen readers. Required: covers carry meaning. */
+  coverAlt: z.string().min(1),
   gallery: z.array(z.string()).default([]),
   /** Confirmed, quantified outcomes only. Empty is fine. */
   outcomes: z.array(outcomeSchema).default([]),

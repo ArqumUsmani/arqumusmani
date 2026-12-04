@@ -72,10 +72,23 @@ export function Footer() {
         </nav>
       </Container>
 
+      {/* A watermark, drawn as SVG so it reads as a graphic, not low-contrast text
+          (accessibility checkers flag near-white text even when it's hidden). */}
       <div aria-hidden="true" className="select-none overflow-hidden">
-        <p className="-mb-[0.18em] whitespace-nowrap text-center font-display text-[18.5vw] font-semibold leading-none tracking-[-0.06em] text-fog">
-          Arqum Usmani
-        </p>
+        <svg viewBox="0 0 1000 136" className="block w-full text-fog" focusable="false">
+          {/* textLength fits the name edge to edge at any width (SVG ignores tracking). */}
+          <text
+            x="4"
+            y="132"
+            textLength="992"
+            lengthAdjust="spacing"
+            fill="currentColor"
+            className="font-display"
+            style={{ fontSize: 164, fontWeight: 600 }}
+          >
+            Arqum Usmani
+          </text>
+        </svg>
       </div>
 
       <Container className="flex flex-wrap items-center justify-between gap-4 border-t-[1px] border-mist py-6">

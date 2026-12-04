@@ -16,6 +16,9 @@ export type ProjectCard = {
   summary: string;
   platform: string;
   liveUrl?: string;
+  /** Its GitHub repo name, if it has one. Recent projects then uses this
+   * entry's client name, summary and live URL instead of the repo's. */
+  github?: string;
   nda: boolean;
 };
 
@@ -30,6 +33,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     summary: "Brand site for a multi-office digital agency and IT hardware reseller: services, work, process and contact, designed and built.",
     platform: "Web",
     liveUrl: "https://techventics.com",
+    github: "techventics",
     nda: false,
   },
   {
@@ -42,6 +46,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     summary: "A motion-led website for a laundry service brand — wash, rinse, spin.",
     platform: "Web",
     liveUrl: "https://laundry-co-phi.vercel.app",
+    github: "Laundry-Co",
     nda: false,
   },
   {
@@ -54,6 +59,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     summary: "A bilingual English / Urdu grocery storefront with category browsing.",
     platform: "Web",
     liveUrl: "https://wafiq-sable.vercel.app",
+    github: "Waffiq-Superstores",
     nda: false,
   },
   {

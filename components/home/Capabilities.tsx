@@ -48,7 +48,7 @@ export function Capabilities() {
           <p className="text-center font-mono text-mono-label uppercase text-ash">Products designed for teams at</p>
           <ul className="mx-auto mt-6 flex max-w-[64rem] flex-wrap items-center justify-center gap-x-10 gap-y-4">
             {CLIENTS.map((name) => (
-              <li key={name} className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ash/70 transition-colors duration-300 hover:text-ink">
+              <li key={name} className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ash transition-colors duration-300 hover:text-ink">
                 {name}
               </li>
             ))}

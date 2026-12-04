@@ -27,7 +27,7 @@ export function MoreWork({ projects }: { projects: ProjectSummary[] }) {
             )}
           >
             {domain}
-            <span className="ml-2 opacity-60">{domain === "All" ? projects.length : projects.filter((p) => p.domain === domain).length}</span>
+            <span className={cn("ml-2", active !== domain && "opacity-60")}>{domain === "All" ? projects.length : projects.filter((p) => p.domain === domain).length}</span>
           </button>
         ))}
       </div>

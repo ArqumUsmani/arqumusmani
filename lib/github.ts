@@ -13,6 +13,10 @@ import { SITE_CONFIG } from "@/lib/site-config";
  *   description  the rest of the description
  *   links        the Website, and the code on GitHub
  *
+ * A project already written up in data/projects.ts can name its repo
+ * (`github`); its client name, summary and live URL then replace the repo's,
+ * so the two never disagree.
+ *
  * The data is cached for 15 minutes (ISR). If GitHub fails or rate-limits a
  * refresh, the error is thrown so Next keeps serving the last good page
  * rather than an empty section. Set GITHUB_TOKEN (a fine-grained token with
@@ -23,6 +27,9 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const GITHUB_PROJECTS_TAG = "github-projects";
 const REVALIDATE_SECONDS = 900;
 const LIMIT = 6;
+
+/** A hand-written project that names its repo: its wording wins on the card. */
+export type CuratedRepo = { repo: string; title: string; summary: string; liveUrl?: string };
 
 export type GithubProject = {
   id: number;
@@ -85,7 +92,7 @@ function splitDescription(description: string | null): { title: string | null; t
  * The newest published projects, newest first. `alreadyShown` lists live URLs
  * the site already features (hand-written project cards), which are skipped.
  */
-export async function getGithubProjects(alreadyShown: string[] = []): Promise<GithubProject[]> {
+export async function getGithubProjects(alreadyShown: string[] = [], curated: CuratedRepo[] = []): Promise<GithubProject[]> {
   const { user, siteRepo, showTopic, hideTopic } = SITE_CONFIG.github;
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -114,6 +121,7 @@ export async function getGithubProjects(alreadyShown: string[] = []): Promise<Gi
   }
 
   const shown = new Set(alreadyShown.map(siteKey));
+  const byRepo = new Map(curated.map((c) => [c.repo.toLowerCase(), c]));
   return repos
     .filter((r) => !r.fork && !r.archived && !r.private && r.name.toLowerCase() !== siteRepo.toLowerCase())
     .filter((r) => !r.topics?.includes(hideTopic))
@@ -123,12 +131,13 @@ export async function getGithubProjects(alreadyShown: string[] = []): Promise<Gi
     .sort((a, b) => b.repo.created_at.localeCompare(a.repo.created_at))
     .slice(0, LIMIT)
     .map(({ repo, siteUrl }) => {
+      const own = byRepo.get(repo.name.toLowerCase());
       const { title, text } = splitDescription(repo.description);
       return {
         id: repo.id,
-        title: title ?? tidyName(repo.name),
-        description: text,
-        siteUrl,
+        title: own?.title ?? title ?? tidyName(repo.name),
+        description: own?.summary ?? text,
+        siteUrl: own?.liveUrl ?? siteUrl,
         repoUrl: repo.html_url,
         language: repo.language,
         createdAt: repo.created_at,

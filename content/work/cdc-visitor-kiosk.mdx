@@ -13,6 +13,7 @@ domain: "Industrial & IoT"
 year: 2020
 stack: ["Kiosk UI", "CNIC scanner integration", "Meeting booking", "Touch interaction"]
 cover: "/work/cdc-visitor-kiosk/cover.svg"
+coverAlt: "Redrawn illustration: a visitor kiosk screen with a booking button, beside an ID card being scanned."
 impact:
   - "Reception desk replaced by a self-service kiosk"
   - "Walk-in visitor details captured automatically by scanning their CNIC"
@@ -28,6 +29,16 @@ At CDC, every walk-in visitor went through reception. Someone took their details
 ## The solution
 
 A **self-service kiosk**. The visitor scans their **CNIC** (Pakistan's national identity card), the scanner fills in their details automatically, and they book a new meeting themselves. The reception step is gone.
+
+<Flow
+  label="A walk-in visit now"
+  steps={[
+    "The visitor scans their CNIC",
+    "Their details fill in automatically; they only confirm",
+    "They book the meeting themselves",
+    "Confirmation, with clear states for scanning and errors along the way"
+  ]}
+/>
 
 ## My role
 
@@ -46,6 +57,20 @@ A kiosk is used once by people in a hurry. If it needs instructions, it has fail
 ## Outcome
 
 The reception desk was replaced by the kiosk, and walk-in visitors now book meetings on their own.
+
+<BeforeAfter
+  label="Before and after"
+  before={[
+    "Reception took each visitor's details by hand",
+    "Checked who they were there to see",
+    "Arranged the meeting"
+  ]}
+  after={[
+    "The visitor scans their ID card and confirms",
+    "They book the meeting themselves",
+    "No reception step, and no typing where possible"
+  ]}
+/>
 
 <Callout label="Under NDA">
 Screens are confidential. Happy to walk through the flow on a call.

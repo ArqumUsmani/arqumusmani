@@ -19,6 +19,7 @@ export type ProjectSummary = {
   href?: string;
   liveUrl?: string;
   cover?: string;
+  coverAlt?: string;
 };
 
 export const getAllProjects = cache(async (): Promise<ProjectSummary[]> => {
@@ -38,6 +39,7 @@ export const getAllProjects = cache(async (): Promise<ProjectSummary[]> => {
     href: `/work/${fm.slug}`,
     liveUrl: fm.liveUrl,
     cover: fm.cover,
+    coverAlt: fm.coverAlt,
   }));
 
   const cards: ProjectSummary[] = PROJECT_CARDS.map((card) => ({
