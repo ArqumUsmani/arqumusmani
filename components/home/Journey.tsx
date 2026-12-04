@@ -118,7 +118,9 @@ export function Journey({ caseTitles }: { caseTitles: Record<string, string> }) 
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-mono text-mono-label uppercase text-ash">{formatCareerPeriod(entry)}</p>
                     {entry.track === "parallel" && (
-                      <span className="pill-6 pill-border inline-flex items-center border-mist font-mono text-[10px] uppercase tracking-[0.1em] text-ash">In parallel</span>
+                      <span className="pill-6 pill-border inline-flex items-center border-mist font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
+                        {entry.kind === "freelance" ? "Side projects" : entry.kind === "part-time" ? "Part-time" : "In parallel"}
+                      </span>
                     )}
                     {entry.end === "Present" && entry.kind === "full-time" && (
                       <span className="pill-6 inline-flex items-center bg-signal font-mono text-[10px] uppercase tracking-[0.1em] text-paper">Current</span>

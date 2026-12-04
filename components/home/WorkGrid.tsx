@@ -15,7 +15,7 @@ export function WorkGrid({ projects }: { projects: ProjectSummary[] }) {
                 {project.cover && (
                   <Image
                     src={project.cover}
-                    alt=""
+                    alt={project.coverAlt ?? ""}
                     width={1600}
                     height={1000}
                     unoptimized

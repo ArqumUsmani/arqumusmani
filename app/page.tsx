@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { personJsonLd } from "@/lib/json-ld";
 import { getAllProjects } from "@/lib/content/projects";
 import { getGithubProjects } from "@/lib/github";
+import { PROJECT_CARDS } from "@/data/projects";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { EXPERIENCE_YEARS } from "@/lib/site-config";
 
@@ -22,7 +23,10 @@ export default async function HomePage() {
   const flagships = projects.filter((p) => p.flagship);
   const caseTitles = Object.fromEntries(flagships.map((p) => [p.id, p.title]));
   // Sites already featured above are not repeated in Recent projects.
-  const github = await getGithubProjects(flagships.flatMap((p) => (p.liveUrl ? [p.liveUrl] : [])));
+  const github = await getGithubProjects(
+    flagships.flatMap((p) => (p.liveUrl ? [p.liveUrl] : [])),
+    PROJECT_CARDS.flatMap((c) => (c.github ? [{ repo: c.github, title: c.client, summary: c.summary, liveUrl: c.liveUrl }] : [])),
+  );
 
   // Sections after Work are numbered in order; Testimonials only counts once it renders.
   let n = 4;

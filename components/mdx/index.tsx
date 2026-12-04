@@ -7,6 +7,8 @@ import { Callout } from "@/components/mdx/Callout";
 import { Metrics } from "@/components/mdx/Metrics";
 import { Quote } from "@/components/mdx/Quote";
 import { Annotated } from "@/components/mdx/Annotated";
+import { Flow } from "@/components/mdx/Flow";
+import { BeforeAfter } from "@/components/mdx/BeforeAfter";
 import { preventOrphans } from "@/lib/typography";
 
 export const proseComponents: MDXComponents = {
@@ -43,4 +45,6 @@ export const proseComponents: MDXComponents = {
   Metrics,
   Quote,
   Annotated,
+  Flow,
+  BeforeAfter,
 };

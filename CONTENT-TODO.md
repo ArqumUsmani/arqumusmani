@@ -12,6 +12,16 @@ The site is complete and builds without these. Each item below swaps a safe defa
 | **Updated résumé** | Replace `public/resume.pdf` | Existing PDF from the old site |
 | **LinkedIn recommendations** (Testimonials) | LinkedIn → Settings & Privacy → Data privacy → **Get a copy of your data** → tick **Recommendations** → Request archive. Unzip the email download, then run `node scripts/import-linkedin-recommendations.mjs path/to/Recommendations_Received.csv` and push. Re-run whenever you get new ones. Optional by hand in `data/testimonials.json`: `linkedin` (their profile URL), `relationship` ("Managed Arqum directly"), `featured: true`, `hidden: true` | The Kind words section stays hidden until the file has an entry |
 
+## From the December review
+
+| What | How | Why |
+|---|---|---|
+| **Email on your own domain** (e.g. `hello@arqumusmani.com`) | The domain's DNS is at **Spaceship** and has no MX records yet. Either buy Spacemail there, or use a free forwarder (ImprovMX, or Zoho Mail's free plan for a real mailbox) and add the MX/TXT records it gives you in Spaceship's DNS. Send a test email, *then* change `email` in `lib/site-config.ts`. | The contact form sends to that address, so switching before mail works would lose messages. `arqamusmani@gmail.com` vs `arqumusmani` everywhere else gets mistyped. |
+| **Jetnetix internship dates** (and role) | `data/career.ts` → entry `internships` | The timeline shows it without dates |
+| **Real Hiiboo screens** (web + mobile app) | Share the Figma link and I can export frames into `public/work/hiiboo/`, or drop PNGs there | Hiiboo now leads Selected Work; real screens make it the full case study. (The public site at hiibo.app is the marketing site, not the app you designed, so it isn't used.) |
+| **Redacted NDA screens** (optional) | Export frames with client names, logos and data blurred; add them to `public/work/<slug>/` | Each NDA case study now has a flow diagram and a before/after drawn from its own text; real redacted screens would add to them |
+| **MillionCircuits repo description** | GitHub → the repo → About → Description: `MillionCircuits — An IT hardware sales and dropshipping company` | Fixes "A IT" and gives the card a proper title |
+
 ## Recent projects (automatic, from GitHub)
 
 Nothing to do per project. A **public** repo appears in Recent projects (newest first, up to 6) once its **About → Website** is set. GitHub re-checks every 15 minutes.

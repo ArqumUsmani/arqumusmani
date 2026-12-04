@@ -43,7 +43,7 @@ export default async function WorkPage() {
                     {project.cover && (
                       <Image
                         src={project.cover}
-                        alt=""
+                        alt={project.coverAlt ?? ""}
                         width={1600}
                         height={1000}
                         unoptimized

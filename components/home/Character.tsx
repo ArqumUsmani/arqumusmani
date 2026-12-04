@@ -187,7 +187,7 @@ export function Character() {
         <span className="char-breathe absolute inset-0">
           <span ref={rig} className="char-rig absolute inset-0">
             {/* Forearm sits behind the body so the sleeve hides the elbow joint. */}
-            <span ref={arm} className="char-arm absolute inset-0">
+            <span ref={arm} aria-hidden="true" className="char-arm absolute inset-0">
               <Image src="/character/arm.webp" alt="" fill sizes="(min-width: 1024px) 420px, 74vw" className="select-none" draggable={false} />
             </span>
             <Image
